@@ -326,15 +326,18 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .lock .l-short{width:54px;height:54px;min-height:54px;border-radius:50%;background:linear-gradient(150deg,rgba(255,253,248,.16),rgba(255,248,238,.08));backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);border:1px solid rgba(255,255,255,.58);box-shadow:0 6px 18px rgba(122,96,64,.1),0 0 0 .5px rgba(176,150,120,.22),inset 0 1px 0 rgba(255,255,255,.6);display:grid;place-items:center;color:rgba(0,0,0,.82)}
 .lock .l-short:active{transform:scale(.92)}
 .lock .l-short svg{width:25px;height:25px}
-.lock .home-bar{width:112px;height:5px;border-radius:3px;background:rgba(74,63,50,.5);margin:9px auto 0;display:block}
-.lock .unlock{margin-top:16px;font-size:13.5px;font-weight:600;letter-spacing:.16em;text-indent:.16em;color:#5F5040;background:linear-gradient(160deg,rgba(255,253,248,.18),rgba(255,250,240,.1));backdrop-filter:blur(18px) saturate(1.45);-webkit-backdrop-filter:blur(18px) saturate(1.45);border:1px solid rgba(255,255,255,.55);border-radius:99px;box-shadow:0 8px 22px rgba(122,96,64,.11),0 0 0 .5px rgba(176,150,120,.2),inset 0 1px 0 rgba(255,255,255,.65);animation:bob 1.8s ease-in-out infinite;padding:11px 24px 12px}
-@keyframes bob{0%,100%{opacity:.65}50%{opacity:1}}
+.lock .home-bar{width:104px;height:4.5px;border-radius:3px;background:rgba(110,86,60,.4);margin:10px auto 0;display:block}
+.lock .unlock{margin-top:8px;min-height:58px;font-size:13px;font-weight:500;letter-spacing:.34em;text-indent:.34em;color:rgba(110,86,60,.8);background:none;border:0;box-shadow:none;text-shadow:0 1px 10px rgba(255,252,244,.85);padding:12px 48px 8px}
+.lock .unlock-inner{display:block;animation:bob 2.4s ease-in-out infinite}
+.lock .unlock-chev{display:block;width:8px;height:8px;margin:0 auto 8px;border-top:1.6px solid currentColor;border-left:1.6px solid currentColor;transform:rotate(45deg);opacity:.7}
+.lock .unlock:focus-visible{outline:1.5px solid rgba(156,110,66,.55);outline-offset:2px;border-radius:14px}
+@keyframes bob{0%,100%{opacity:.62;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
 .screen{--nav:rgba(250,245,236,.97);--glass:rgba(255,253,248,.94);--glass-strong:rgba(255,253,248,.97);--sheet:#FFFDF8}
 .screen[data-theme=dark]{--nav:rgba(33,27,21,.97);--glass:rgba(58,49,40,.95);--glass-strong:rgba(52,43,34,.98);--sheet:#2C251D}
 .profile-card{background:rgba(255,250,240,.95)}.pc-cover{opacity:.85}
-.icon,.dock,.dots,.lock .l-short,.lock .unlock{background:rgba(255,253,248,.92)}}
-@media(prefers-reduced-transparency:reduce){.profile-card,.icon,.dock,.dots,.navbar,.composer,.tabbar,.sheet,.lock .l-short,.lock .unlock{backdrop-filter:none;-webkit-backdrop-filter:none}.profile-card{background:rgba(255,250,240,.95)}.icon,.dock,.dots,.lock .l-short,.lock .unlock{background:rgba(255,253,248,.94)}}
+.icon,.dock,.dots,.lock .l-short{background:rgba(255,253,248,.92)}}
+@media(prefers-reduced-transparency:reduce){.profile-card,.icon,.dock,.dots,.navbar,.composer,.tabbar,.sheet,.lock .l-short{backdrop-filter:none;-webkit-backdrop-filter:none}.profile-card{background:rgba(255,250,240,.95)}.icon,.dock,.dots,.lock .l-short{background:rgba(255,253,248,.94)}}
 @media(max-height:700px){.pc-cover{height:112px}.profile-card .avatar{width:96px;height:96px;margin-top:-48px}.pc-body{padding-bottom:22px}.pc-name{font-size:24px}.plain-clock{padding-top:16px}.hpage{gap:14px}.lock .l-time{font-size:clamp(76px,22vw,96px)}}
 @media(max-width:540px){
 .stage{padding:0;background:#FDF8EE}
@@ -424,7 +427,7 @@ input[type=range]{accent-color:var(--accent);width:100%}
 <button class="l-short" id="lockMsg" aria-label="解鎖並打開訊息"><svg aria-hidden="true"><use href="#i-msg"/></svg></button>
 <button class="l-short" id="lockPhoto" aria-label="解鎖並打開相簿"><svg aria-hidden="true"><use href="#i-photo"/></svg></button>
 </div>
-<button class="unlock" id="unlockBtn">向上輕掃以解鎖<span class="home-bar"></span></button>
+<button class="unlock" id="unlockBtn"><span class="unlock-inner"><span class="unlock-chev" aria-hidden="true"></span>向上輕掃以解鎖<span class="home-bar"></span></span></button>
 </section>
 
 <div class="sheet-wrap" id="sheetWrap"><div class="sheet-bg" id="sheetBg"></div><div class="sheet" id="sheet"></div></div>
