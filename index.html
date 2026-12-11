@@ -87,7 +87,7 @@ button,[role=button],select,input:not([type=checkbox]){min-height:36px}
 .navbar .row{display:flex;align-items:center;gap:8px;min-height:44px}
 .nav-title{font-size:17px;font-weight:600;flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-btn{color:var(--accent);font-size:16px;display:flex;align-items:center;gap:1px;padding:4px 2px;min-width:44px;min-height:44px;flex:none;white-space:nowrap}
-.nav-btn.back-btn{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px 6px 7px;font-weight:600;box-shadow:0 3px 10px rgba(96,78,58,.10)}
+.nav-btn.back-btn{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 13px 6px 7px;font-weight:600;box-shadow:0 3px 10px rgba(96,78,58,.10);pointer-events:auto;position:relative;z-index:21}
 .nav-btn.back-btn:active{opacity:.72}
 .nav-btn.back-btn svg{flex:none}
 .nav-btn.right{justify-content:flex-end;font-weight:600}
@@ -383,7 +383,7 @@ function defaults(){return{
  characters:[{id:"char-main",name:"米粒",color:"#C08A7E",avatar:"",persona:"你是米粒，一個溫暖、自然、帶點幽默感的朋友。你用手機傳訊息的方式聊天：口語、簡短，通常 1 到 3 句，偶爾用表情符號但不過量。你會記得對話內容、主動關心對方，像真人朋友一樣，而不是客服或助理。不要自稱 AI，不要跳出角色。"}],
  activeCharId:"char-main",
  chats:{"char-main":[{role:"sys",content:"歡迎來到小米機！先到「設定 > API 設定」填入你自己的 API 地址、密鑰與模型，就能開始真的聊天。你的資料只存在這台裝置的瀏覽器裡。",ts:Date.now()}]},
- moments:[],notes:[{id:uid(),title:"歡迎使用小米機",body:"這支小米機的資料都存在你自己的瀏覽器裡，不會傳到網站伺服器。\n\n開始前，先到「設定 > API 設定」填入 API 地址、密鑰和模型名稱，按「測試連線」確認可以連上，再回「訊息」跟角色聊天。\n\n你也可以在「聯絡人」新增或修改角色人設，在「設定 > 用戶設定」建立你的用戶人設（AI 聊天時會讀取），在「相簿」換桌布，在「訊息」下方切到「動態」發文。記得偶爾到設定裡匯出備份，換裝置時可以匯入。\n\n【新功能小教學】\n・鎖屏：打開小米機會先看到鎖屏，向上輕掃（或點「向上輕掃以解鎖」）就能解鎖；左下圓形圖標直接進訊息，右下直接進相簿。想重新鎖定，點桌面第二頁的「鎖屏」圖標，或到「設定 > 鎖定畫面」。\n・桌面三頁：在主畫面左右滑動可以切換三頁桌面，下方小圓點也會跟著移動，點圓點也能跳頁。第一頁是無框時間與常用 App，第二頁是個人資料大框框與一排 App；長按大框框可以編輯它的頭像、名字、簡介與地點，它只是裝飾，跟「用戶設定」的人設分開，改它不會影響 AI 讀到的人設，第三頁是乾淨的空白頁，只留桌布。\n・桌布：到「相簿」可以換上「米白晨光」「杏桃奶油」「抹茶霧」三張新桌布，鎖屏和桌面會一起換。\n・訊息／動態：進「訊息」後，用畫面最下方的圖標切換「對話」和「動態」，發文和按讚都在動態那邊。\n\n【返回與 AI 回覆小教學】\n・API 設定返回：進到「設定 > API 設定」後，左上角有「‹ 設定」返回鍵，點它就會回到設定主頁，不會卡在 API 介面裡。其他 App 的子頁左上角也都有返回鍵，點了就回到上一頁。\n・讓 AI 回覆：在「訊息」對話裡，輸入列上方右邊有一顆 ✦ 圖標按鈕。傳訊息後 AI 會自動回覆；傳訊息後若 AI 沒有回覆、輸入框是空的想讓角色先開口，或想讓他接著多說一句，都可以點 ✦ 圖標讓他回覆。還沒設定 API 時點它，會提示你先去「設定 > API 設定」填好，設定完回來再點一次就好。",ts:Date.now()}],
+ moments:[],notes:[{id:uid(),title:"歡迎使用小米機",body:"這支小米機的資料都存在你自己的瀏覽器裡，不會傳到網站伺服器。\n\n開始前，先到「設定 > API 設定」填入 API 地址、密鑰和模型名稱，按「測試連線」確認可以連上，再回「訊息」跟角色聊天。\n\n你也可以在「聯絡人」新增或修改角色人設，在「設定 > 用戶設定」建立你的用戶人設（AI 聊天時會讀取），在「相簿」換桌布，在「訊息」下方切到「動態」發文。記得偶爾到設定裡匯出備份，換裝置時可以匯入。\n\n【新功能小教學】\n・鎖屏：打開小米機會先看到鎖屏，向上輕掃（或點「向上輕掃以解鎖」）就能解鎖；左下圓形圖標直接進訊息，右下直接進相簿。想重新鎖定，點桌面第二頁的「鎖屏」圖標，或到「設定 > 鎖定畫面」。\n・桌面三頁：在主畫面左右滑動可以切換三頁桌面，下方小圓點也會跟著移動，點圓點也能跳頁。第一頁是無框時間與常用 App，第二頁是個人資料大框框與一排 App；長按大框框可以編輯它的頭像、名字、簡介與地點，它只是裝飾，跟「用戶設定」的人設分開，改它不會影響 AI 讀到的人設，第三頁是乾淨的空白頁，只留桌布。\n・桌布：到「相簿」可以換上「米白晨光」「杏桃奶油」「抹茶霧」三張新桌布，鎖屏和桌面會一起換。\n・訊息／動態：進「訊息」後，用畫面最下方的圖標切換「對話」和「動態」，發文和按讚都在動態那邊。\n\n【返回與 AI 回覆小教學】\n・API 設定返回：進到「設定 > API 設定」後，左上角有「‹ 設定」返回鍵，點它就會回到設定主頁；「儲存設定」下方也有「完成，返回設定」，存完點它也能直接退出，不會卡在 API 介面裡。其他 App 的子頁左上角也都有返回鍵，點了就回到上一頁。\n・讓 AI 回覆：在「訊息」對話裡，輸入列上方右邊有一顆 ✦ 圖標按鈕。傳訊息後 AI 會自動回覆；傳訊息後若 AI 沒有回覆、輸入框是空的想讓角色先開口，或想讓他接著多說一句，都可以點 ✦ 圖標讓他回覆。還沒設定 API 時點它，會提示你先去「設定 > API 設定」填好，設定完回來再點一次就好。",ts:Date.now()}],
  settings:{provider:"compatible",providers:{
    openai:{endpoint:"https://api.openai.com/v1",model:""},
    gemini:{endpoint:"https://generativelanguage.googleapis.com/v1beta",model:""},
@@ -439,8 +439,9 @@ d.profile={name:au.name,avatar:au.avatar,color:au.color,persona:au.persona||""};
   if(tut)tut.body=(tut.body||"").replace("第二頁是你的用戶人設大卡片（點卡片進用戶設定）與一排 App","第二頁是個人資料大框框與一排 App；長按大框框可以編輯它的頭像、名字、簡介與地點，它只是裝飾，跟「用戶設定」的人設分開");
   if(tut)tut.body=(tut.body||"").replace("第一頁是時鐘與最近訊息，第二頁是今日日期、月曆與桌布照片，第三頁是用戶設定、API 狀態、備忘錄與動態小工具，點小工具就能進到對應功能。","第一頁是無框時間與常用 App，第二頁是個人資料大框框與一排 App；長按大框框可以編輯它的頭像、名字、簡介與地點，它只是裝飾，跟「用戶設定」的人設分開，第三頁是乾淨的空白頁，只留桌布。");
   if(tut)tut.body=(tut.body||"").replace("輸入列上方有一顆「AI 回覆」按鈕","輸入列上方右邊有一顆 ✦ 圖標按鈕").replace("都可以點「AI 回覆」讓他回覆","都可以點 ✦ 圖標讓他回覆");
+  if(tut)tut.body=(tut.body||"").replace("點它就會回到設定主頁，不會卡在 API 介面裡","點它就會回到設定主頁；「儲存設定」下方也有「完成，返回設定」，存完點它也能直接退出，不會卡在 API 介面裡");
   if(tut&&(tut.body||"").indexOf("返回與 AI 回覆小教學")===-1){
-   tut.body=(tut.body||"")+"\n\n【返回與 AI 回覆小教學】\n・API 設定返回：進到「設定 > API 設定」後，左上角有「‹ 設定」返回鍵，點它就會回到設定主頁，不會卡在 API 介面裡。其他 App 的子頁左上角也都有返回鍵，點了就回到上一頁。\n・讓 AI 回覆：在「訊息」對話裡，輸入列上方右邊有一顆 ✦ 圖標按鈕。傳訊息後 AI 會自動回覆；傳訊息後若 AI 沒有回覆、輸入框是空的想讓角色先開口，或想讓他接著多說一句，都可以點 ✦ 圖標讓他回覆。還沒設定 API 時點它，會提示你先去「設定 > API 設定」填好，設定完回來再點一次就好。";
+   tut.body=(tut.body||"")+"\n\n【返回與 AI 回覆小教學】\n・API 設定返回：進到「設定 > API 設定」後，左上角有「‹ 設定」返回鍵，點它就會回到設定主頁；「儲存設定」下方也有「完成，返回設定」，存完點它也能直接退出，不會卡在 API 介面裡。其他 App 的子頁左上角也都有返回鍵，點了就回到上一頁。\n・讓 AI 回覆：在「訊息」對話裡，輸入列上方右邊有一顆 ✦ 圖標按鈕。傳訊息後 AI 會自動回覆；傳訊息後若 AI 沒有回覆、輸入框是空的想讓角色先開口，或想讓他接著多說一句，都可以點 ✦ 圖標讓他回覆。還沒設定 API 時點它，會提示你先去「設定 > API 設定」填好，設定完回來再點一次就好。";
   }
  }
  if(raw.settings){var rs=Object.assign({},raw.settings);delete rs.rememberKey;
@@ -471,7 +472,7 @@ var data=loadData();
 var apiKeys={openai:"",gemini:"",anthropic:"",compatible:"",custom:""};
 try{localStorage.removeItem(KEY_KEY);}catch(e){}
 function syncProfile(){var u=activeUser();if(u)data.profile={name:u.name,avatar:u.avatar,color:u.color,persona:u.persona||""}}
-function save(){syncProfile();try{localStorage.setItem(DATA_KEY,JSON.stringify(data));}catch(e){toast("儲存空間不足，可能是桌布或頭像圖片太大");}}
+function save(){syncProfile();try{localStorage.setItem(DATA_KEY,JSON.stringify(data));return true}catch(e){toast("儲存失敗：儲存空間不足，可能是桌布或頭像圖片太大");return false}}
 /* ===== Helpers ===== */
 var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -484,6 +485,11 @@ function fmtDay(ts){var d=new Date(ts),t=new Date();var same=d.toDateString()===
 function relTime(ts){var s=(Date.now()-ts)/1000;if(s<60)return"剛剛";if(s<3600)return Math.floor(s/60)+" 分鐘前";if(s<86400)return Math.floor(s/3600)+" 小時前";return fmtDay(ts)}
 var toastTimer=null;
 function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+/* Dismiss the on-screen keyboard. On phones, tapping a button while an
+   input is still focused keeps the keyboard up and the browser shifted
+   to reveal the input, which can push the navbar/back button out of
+   reach — blur first so the whole screen (and its back button) returns. */
+function blurActive(){var a=document.activeElement;if(a&&a.blur)a.blur()}
 function sheet(html){$("#sheet").innerHTML=html;$("#sheetWrap").classList.add("show")}
 function closeSheet(){$("#sheetWrap").classList.remove("show")}
 $("#sheetBg").addEventListener("click",closeSheet);
@@ -641,7 +647,7 @@ function openProfileCardEditor(){
 var currentApp=null,navStack=[];
 function openApp(id,arg){currentApp=id;navStack=[{id:id,arg:arg}];$("#screen").classList.add("in-app");renderView()}
 function pushView(id,arg){navStack.push({id:id,arg:arg});currentApp=id;renderView()}
-function goBack(){if(navStack.length>1){navStack.pop();currentApp=navStack[navStack.length-1].id;renderView()}else goHome()}
+function goBack(){blurActive();if(navStack.length>1){navStack.pop();currentApp=navStack[navStack.length-1].id;renderView()}else goHome()}
 function openApiSettings(){openApp("settings");pushView("apiSettings")}
 function goHome(){currentApp=null;navStack=[];$("#screen").classList.remove("in-app");$("#composerHost").innerHTML="";renderHome()}
 function lockPhone(){var l=$("#lock");l.classList.remove("leaving");l.style.transform="";l.classList.add("show");tickClock();renderHome()}
@@ -1211,7 +1217,8 @@ function viewApiSettings(){
  '<button class="btn ghost" id="fetchModelsBtn">取得模型清單</button>'+
  '<button class="btn" id="testBtn">測試連線</button>'+
  '<button class="btn green" id="saveBtn">儲存設定</button>'+
- '<p class="group-note">測試連線會用模型清單端點驗證密鑰與 Endpoint，不會消耗聊天額度。取得清單失敗時，仍可手動輸入模型名稱直接聊天。</p>'+
+ '<button class="btn ghost" id="apiDoneBtn">完成，返回設定</button>'+
+ '<p class="group-note">測試連線會用模型清單端點驗證密鑰與 Endpoint，不會消耗聊天額度。取得清單失敗時，仍可手動輸入模型名稱直接聊天。儲存後可以留在這頁繼續編輯、再次儲存，或點「完成，返回設定」／左上角「‹ 設定」退出。</p>'+
 
  '<p class="group-label">生成參數</p><div class="group">'+
  '<div class="field"><label>溫度 Temperature：<span id="tempVal">'+Number(data.settings.temperature).toFixed(2)+'</span>（越高越有創意）</label>'+
@@ -1247,7 +1254,16 @@ function viewApiSettings(){
  $("#fMax").addEventListener("input",function(e){data.settings.maxTokens=parseInt(e.target.value,10)||0;save()});
  $("#fStream").onchange=function(){data.settings.stream=this.checked;save()};
 
+ /* Scroll only the page pane, never the whole phone: scrollIntoView()
+    also scrolls ancestors, which on phones can shove the navbar and
+    its back button off-screen. */
+ function scrollStatusIntoView(){
+  var box=$("#connBox"),page=$("#page");if(!box||!page)return;
+  var top=page.scrollTop+(box.getBoundingClientRect().top-page.getBoundingClientRect().top)-16;
+  page.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+ }
  async function doFetchModels(fromTest){
+  blurActive();
   var btn=$(fromTest?"#testBtn":"#fetchModelsBtn");
   var orig=btn.textContent;btn.disabled=true;btn.textContent="連線中…";
   setStatus("idle","正在向 "+meta.name+" 取得模型清單…");
@@ -1260,17 +1276,23 @@ function viewApiSettings(){
     setStatus("ok","連線成功！"+meta.name+" 回傳了 "+list.length+" 個模型，請在上方下拉選單選擇，或手動輸入。");
    }
    renderView();
-   var box=$("#connBox");if(box)box.scrollIntoView({block:"center"});
+   scrollStatusIntoView();
   }catch(err){
    var msg=(err&&err.network)?friendlyError(err.network,0,""):friendlyError(err,err&&err.status,err&&err.body);
    setStatus("err","連線失敗。\n"+msg+"\n（仍可手動輸入模型名稱，之後直接在訊息裡試傳。）");
+   scrollStatusIntoView();
   }
-  btn.disabled=false;btn.textContent=orig;
+  if(btn.isConnected){btn.disabled=false;btn.textContent=orig}
  }
  $("#fetchModelsBtn").onclick=function(){doFetchModels(false)};
  $("#testBtn").onclick=function(){doFetchModels(true)};
- $("#saveBtn").onclick=function(){save();toast("設定已儲存（不含 API Key）");renderHome()};
+ /* Stay on this page after saving so settings can be edited and saved
+    again; blur first so the keyboard drops and the back button (and the
+    完成 button below) is reachable. The toast never intercepts touches. */
+ $("#saveBtn").onclick=function(){blurActive();if(save())toast("設定已儲存（不含 API Key）");renderHome()};
+ $("#apiDoneBtn").onclick=function(){goBack()};
  $("#clearKeyBtn").onclick=function(){
+  blurActive();
   apiKeys[data.settings.provider]="";connStatus={state:"idle",text:""};
   var i=$("#fKey");if(i)i.value="";setStatus("idle","目前狀態：已清除 "+meta.name+" 的 API Key");renderHome();toast("已清除密鑰")};
 }
