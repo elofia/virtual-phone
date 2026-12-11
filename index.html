@@ -442,10 +442,13 @@ input[type=range]{accent-color:var(--accent);width:100%}
 "use strict";
 /* ===== Storage (versioned, per-browser) =====
    Data lives only in this visitor's own browser (localStorage).
-   The API key is NEVER in this file and NEVER stored: it is typed by
-   the user and kept only in page-session memory. */
+   API keys are NEVER in this file: each provider's key is typed by the
+   user and stored separately in this browser's localStorage (like the
+   endpoint/model), so a refresh keeps it. Keys are never included in
+   backup exports and are only sent to the selected provider. */
 var DATA_KEY="ios-mini-phone:v1:data";
-var KEY_KEY="ios-mini-phone:v1:apiKey";
+var KEY_KEY="ios-mini-phone:v1:apiKey"; /* legacy single-key slot, purged on load */
+var API_KEY_PREFIX="ios-mini-phone:v1:apiKey:";
 var LEGACY_KEYS=["ios-mini-phone:v0:data","iosMiniPhoneData"];
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)}
 function defaults(){return{
@@ -457,7 +460,7 @@ function defaults(){return{
  characters:[{id:"char-main",name:"米粒",color:"#B07A5B",avatar:"",persona:"你是米粒，一個溫暖、自然、帶點幽默感的朋友。你用手機傳訊息的方式聊天：口語、簡短，通常 1 到 3 句，偶爾用表情符號但不過量。你會記得對話內容、主動關心對方，像真人朋友一樣，而不是客服或助理。不要自稱 AI，不要跳出角色。",allowEmoji:false,timeAware:true,memory:""}],
  activeCharId:"char-main",
  chats:{"char-main":[]},
- moments:[],notes:[{id:uid(),title:"歡迎使用小米機",body:"這支小米機的資料都存在你自己的瀏覽器裡，不會傳到網站伺服器。\n\n開始前，先到「設定 > API 設定」填入 API 地址、密鑰和模型名稱，按「測試連線」確認可以連上，再回「訊息」跟角色聊天。\n\n你也可以在「聯絡人」新增或修改角色人設，在「設定 > 用戶設定」建立你的用戶人設（AI 聊天時會讀取），在「相簿」換桌布，在「訊息」下方切到「動態」發文。記得偶爾到設定裡匯出備份，換裝置時可以匯入。\n\n【新功能小教學】\n・鎖屏：打開小米機會先看到鎖屏，向上輕掃（或點「向上輕掃以解鎖」）就能解鎖；左下圓形圖標直接進訊息，右下直接進相簿。想重新鎖定，點桌面第二頁的「鎖屏」圖標，或到「設定 > 鎖定畫面」。\n・桌面三頁：在主畫面左右滑動可以切換三頁桌面，下方小圓點也會跟著移動，點圓點也能跳頁。第一頁是無框時間與常用 App，第二頁是個人資料大框框與一排 App；長按大框框可以編輯它的頭像、名字、簡介與地點，它只是裝飾，跟「用戶設定」的人設分開，改它不會影響 AI 讀到的人設，第三頁是乾淨的空白頁，只留桌布。\n・桌布：預設背景是米白純色；到「相簿」可以換上「米白晨光」「杏桃奶油」「抹茶霧」三張桌布或其他款式，鎖屏和桌面會一起換。\n・訊息／動態：進「訊息」後，用畫面最下方的圖標切換「對話」和「動態」，發文和按讚都在動態那邊。\n\n【返回與 AI 回覆小教學】\n・API 設定返回：進到「設定 > API 設定」後，左上角有箭頭返回鍵，點它就會回到設定主頁；「儲存設定」下方也有「完成，返回設定」，存完點它也能直接退出，不會卡在 API 介面裡。其他 App 的子頁左上角也都有返回鍵，點了就回到上一頁。\n・讓 AI 回覆：傳訊息後 AI 不會自動回覆，你可以連傳好幾則；想讓他回覆時，點輸入列上方右邊的 ✦ 圖標就好。輸入框裡還沒傳送的草稿不會被送出，也不會不見。還沒設定 API 時點它，會提示你先去「設定 > API 設定」填好，設定完回來再點一次就好。\n\n【訊息操作小教學】\n・長按訊息：在對話裡長按任一訊息泡泡（電腦上按右鍵），可以選取、多選、複製、編輯或刪除；進入選取模式後點訊息就能勾選，底部工具列會顯示已選數量並可刪除。編輯後的內容，之後 AI 回覆時會讀到新版。\n・表情符號：AI 預設不會使用表情符號。想讓他用的話，點對話右上角的 ⋯，在聊天設定裡開啟「允許表情符號」就好（每個角色分開設定）；關閉時，回覆裡的表情符號會被自動移除。\n・聊天設定與記憶冊：點對話右上角的 ⋯，可以編輯這個角色的「記憶冊」，寫下重要事實、關係與約定，也可以按「整理記憶」用目前的 API 從對話整理進去。之後點 ✦ 回覆時，角色會讀取記憶冊加最近 30 則對話，不會把全部舊紀錄都塞進去。記憶冊存在你的瀏覽器；設定裡的完整備份會一起帶著每個角色的記憶，想單獨搬某個角色的記憶，可以在 ⋯ 裡用「匯出記憶／匯入記憶」。\n・時間觀念：同樣在 ⋯ 裡，預設開啟，角色會知道現在的日期、時間，以及距離上一則訊息多久；不想讓他知道的話可以關閉。\n・防 OOC：每次生成回覆時已內建防 OOC 指示，要求角色始終以人設的身分、性格與說話方式互動，並與用戶人設、記憶冊和近期對話保持一致，不自稱 AI、不跳出角色。把角色人設、用戶人設與記憶冊寫得越清楚，效果越好。",ts:Date.now()}],
+ moments:[],notes:[{id:uid(),title:"歡迎使用小米機",body:"這支小米機的資料都存在你自己的瀏覽器裡，不會傳到網站伺服器。\n\n開始前，先到「設定 > API 設定」填入 API 地址、密鑰和模型名稱，按「測試連線」確認可以連上，再回「訊息」跟角色聊天。API Key 跟 API 地址一樣，只存在這台裝置的瀏覽器裡，重新整理不會消失，也不會上傳到本站；完整備份不包含 API Key。共用裝置請用完到「設定 > API 設定」清除 Key。\n\n你也可以在「聯絡人」新增或修改角色人設，在「設定 > 用戶設定」建立你的用戶人設（AI 聊天時會讀取），在「相簿」換桌布，在「訊息」下方切到「動態」發文。記得偶爾到設定裡匯出備份，換裝置時可以匯入。\n\n【新功能小教學】\n・鎖屏：打開小米機會先看到鎖屏，向上輕掃（或點「向上輕掃以解鎖」）就能解鎖；左下圓形圖標直接進訊息，右下直接進相簿。想重新鎖定，點桌面第二頁的「鎖屏」圖標，或到「設定 > 鎖定畫面」。\n・桌面三頁：在主畫面左右滑動可以切換三頁桌面，下方小圓點也會跟著移動，點圓點也能跳頁。第一頁是無框時間與常用 App，第二頁是個人資料大框框與一排 App；長按大框框可以編輯它的頭像、名字、簡介與地點，它只是裝飾，跟「用戶設定」的人設分開，改它不會影響 AI 讀到的人設，第三頁是乾淨的空白頁，只留桌布。\n・桌布：預設背景是米白純色；到「相簿」可以換上「米白晨光」「杏桃奶油」「抹茶霧」三張桌布或其他款式，鎖屏和桌面會一起換。\n・訊息／動態：進「訊息」後，用畫面最下方的圖標切換「對話」和「動態」，發文和按讚都在動態那邊。\n\n【返回與 AI 回覆小教學】\n・API 設定返回：進到「設定 > API 設定」後，左上角有箭頭返回鍵，點它就會回到設定主頁；「儲存設定」下方也有「完成，返回設定」，存完點它也能直接退出，不會卡在 API 介面裡。其他 App 的子頁左上角也都有返回鍵，點了就回到上一頁。\n・讓 AI 回覆：傳訊息後 AI 不會自動回覆，你可以連傳好幾則；想讓他回覆時，點輸入列上方右邊的 ✦ 圖標就好。輸入框裡還沒傳送的草稿不會被送出，也不會不見。還沒設定 API 時點它，會提示你先去「設定 > API 設定」填好，設定完回來再點一次就好。\n\n【訊息操作小教學】\n・長按訊息：在對話裡長按任一訊息泡泡（電腦上按右鍵），可以選取、多選、複製、編輯或刪除；進入選取模式後點訊息就能勾選，底部工具列會顯示已選數量並可刪除。編輯後的內容，之後 AI 回覆時會讀到新版。\n・表情符號：AI 預設不會使用表情符號。想讓他用的話，點對話右上角的 ⋯，在聊天設定裡開啟「允許表情符號」就好（每個角色分開設定）；關閉時，回覆裡的表情符號會被自動移除。\n・聊天設定與記憶冊：點對話右上角的 ⋯，可以編輯這個角色的「記憶冊」，寫下重要事實、關係與約定，也可以按「整理記憶」用目前的 API 從對話整理進去。之後點 ✦ 回覆時，角色會讀取記憶冊加最近 30 則對話，不會把全部舊紀錄都塞進去。記憶冊存在你的瀏覽器；設定裡的完整備份會一起帶著每個角色的記憶，想單獨搬某個角色的記憶，可以在 ⋯ 裡用「匯出記憶／匯入記憶」。\n・時間觀念：同樣在 ⋯ 裡，預設開啟，角色會知道現在的日期、時間，以及距離上一則訊息多久；不想讓他知道的話可以關閉。\n・防 OOC：每次生成回覆時已內建防 OOC 指示，要求角色始終以人設的身分、性格與說話方式互動，並與用戶人設、記憶冊和近期對話保持一致，不自稱 AI、不跳出角色。把角色人設、用戶人設與記憶冊寫得越清楚，效果越好。",ts:Date.now()}],
  settings:{provider:"compatible",providers:{
    openai:{endpoint:"https://api.openai.com/v1",model:""},
    gemini:{endpoint:"https://generativelanguage.googleapis.com/v1beta",model:""},
@@ -529,17 +532,25 @@ d.profile={name:au.name,avatar:au.avatar,color:au.color,persona:au.persona||""};
   if(tut&&(tut.body||"").indexOf("返回與 AI 回覆小教學")===-1){
    tut.body=(tut.body||"")+"\n\n【返回與 AI 回覆小教學】\n・API 設定返回：進到「設定 > API 設定」後，左上角有箭頭返回鍵，點它就會回到設定主頁；「儲存設定」下方也有「完成，返回設定」，存完點它也能直接退出，不會卡在 API 介面裡。其他 App 的子頁左上角也都有返回鍵，點了就回到上一頁。\n・讓 AI 回覆：傳訊息後 AI 不會自動回覆，你可以連傳好幾則；想讓他回覆時，點輸入列上方右邊的 ✦ 圖標就好。輸入框裡還沒傳送的草稿不會被送出，也不會不見。還沒設定 API 時點它，會提示你先去「設定 > API 設定」填好，設定完回來再點一次就好。";
 }
- if(tut){tut.body=(tut.body||"").replace("傳訊息後 AI 會自動回覆；傳訊息後若 AI 沒有回覆、輸入框是空的想讓角色先開口，或想讓他接著多說一句，都可以點 ✦ 圖標讓他回覆。","傳訊息後 AI 不會自動回覆，你可以連傳好幾則；想讓他回覆時，點 ✦ 圖標就好。輸入框裡還沒傳送的草稿不會被送出，也不會不見。");
+ if(tut){tut.body=(tut.body||"").replace("API Key 只保留在本次頁面，重新整理需重填","API Key 存在這台裝置的瀏覽器，重新整理不會消失").replace("不會存入 localStorage，重新整理或關閉頁面後就需要重新填寫","會跟 API 地址一樣存在這台裝置的瀏覽器，重新整理不會消失");
+if(tut.body.indexOf("API Key 跟 API 地址一樣")===-1){
+ if(tut.body.indexOf("再回「訊息」跟角色聊天。")>-1)tut.body=tut.body.replace("再回「訊息」跟角色聊天。","再回「訊息」跟角色聊天。API Key 跟 API 地址一樣，只存在這台裝置的瀏覽器裡，重新整理不會消失，也不會上傳到本站；完整備份不包含 API Key。共用裝置請用完到「設定 > API 設定」清除 Key。");
+ else tut.body=tut.body+"\n\n・API Key：跟 API 地址一樣，只存在這台裝置的瀏覽器裡，重新整理不會消失，也不會上傳到本站；完整備份不包含 API Key。共用裝置請用完到「設定 > API 設定」清除 Key。";
+}}
+if(tut){tut.body=(tut.body||"").replace("傳訊息後 AI 會自動回覆；傳訊息後若 AI 沒有回覆、輸入框是空的想讓角色先開口，或想讓他接著多說一句，都可以點 ✦ 圖標讓他回覆。","傳訊息後 AI 不會自動回覆，你可以連傳好幾則；想讓他回覆時，點 ✦ 圖標就好。輸入框裡還沒傳送的草稿不會被送出，也不會不見。");
  tut.body=(tut.body||"").replace("記憶冊存在你的瀏覽器，也會包含在備份匯出裡。","記憶冊存在你的瀏覽器；設定裡的完整備份會一起帶著每個角色的記憶，想單獨搬某個角色的記憶，可以在 ⋯ 裡用「匯出記憶／匯入記憶」。").replace("到「設定」開啟「允許表情符號」","點對話右上角的 ⋯，在聊天設定裡開啟「允許表情符號」（每個角色分開設定）");
 if(tut&&(tut.body||"").indexOf("記憶冊")===-1)tut.body=(tut.body||"")+"\n・聊天設定與記憶冊：點對話右上角的 ⋯，可以編輯這個角色的「記憶冊」，寫下重要事實、關係與約定，也可以按「整理記憶」用目前的 API 從對話整理進去。之後點 ✦ 回覆時，角色會讀取記憶冊加最近 30 則對話。記憶冊存在你的瀏覽器；設定裡的完整備份會一起帶著每個角色的記憶，想單獨搬某個角色的記憶，可以在 ⋯ 裡用「匯出記憶／匯入記憶」。同一個 ⋯ 裡還有「時間觀念」開關（預設開啟），角色會知道現在的日期、時間與距離上一則訊息多久。";
 if((tut.body||"").indexOf("長按訊息")===-1)tut.body=(tut.body||"")+"\n\n【訊息操作小教學】\n・長按訊息：在對話裡長按任一訊息泡泡（電腦上按右鍵），可以選取、多選、複製、編輯或刪除；進入選取模式後點訊息就能勾選，底部工具列會顯示已選數量並可刪除。編輯後的內容，之後 AI 回覆時會讀到新版。\n・表情符號：AI 預設不會使用表情符號。想讓他用的話，點對話右上角的 ⋯，在聊天設定裡開啟「允許表情符號」就好（每個角色分開設定）；關閉時，回覆裡的表情符號會被自動移除。";
 if((tut.body||"").indexOf("防 OOC")===-1)tut.body=(tut.body||"")+"\n・防 OOC：每次生成回覆時已內建防 OOC 指示，要求角色始終以人設的身分、性格與說話方式互動，並與用戶人設、記憶冊和近期對話保持一致，不自稱 AI、不跳出角色。把角色人設、用戶人設與記憶冊寫得越清楚，效果越好。";}
 }
- if(raw.settings){var rs=Object.assign({},raw.settings);delete rs.rememberKey;
+ if(raw.settings){var rs=Object.assign({},raw.settings);delete rs.rememberKey;delete rs.apiKey;delete rs.apiKeys;delete rs.key;
   d.settings=Object.assign(d.settings,rs);
   var defP=defaults().settings.providers;
   d.settings.providers=Object.assign({},defP,rs.providers||{});
   Object.keys(defP).forEach(function(k){d.settings.providers[k]=Object.assign({},defP[k],(rs.providers||{})[k]||{})});
+  /* Keys live in their own localStorage slots, never in data/settings,
+     so an imported backup can neither carry nor overwrite them. */
+  Object.keys(d.settings.providers).forEach(function(k){var pc=d.settings.providers[k];delete pc.apiKey;delete pc.apiKeys;delete pc.key;delete pc.token});
   /* migrate old single baseUrl/model into the compatible provider */
   if(rs.baseUrl&&!d.settings.providers.compatible.endpoint)d.settings.providers.compatible.endpoint=rs.baseUrl;
   if(rs.model&&!d.settings.providers.compatible.model)d.settings.providers.compatible.model=rs.model;
@@ -563,11 +574,31 @@ function loadData(){
  return defaults();
 }
 var data=loadData();
-/* API keys: page-session memory ONLY, one slot per provider so keys never mix.
-   Never written to localStorage; refresh/close means re-typing. Also purge any
-   key an older version may have stored. */
+/* API keys: one localStorage slot per provider (like endpoint/model), so
+   keys never mix and a refresh keeps them. They are kept out of `data`,
+   so save()/backup export can never include them. The legacy single-key
+   slot is purged on load. */
+var API_PROVIDER_IDS=["openai","gemini","anthropic","compatible","custom"];
 var apiKeys={openai:"",gemini:"",anthropic:"",compatible:"",custom:""};
-try{localStorage.removeItem(KEY_KEY);}catch(e){}
+function loadApiKeys(){
+ try{localStorage.removeItem(KEY_KEY)}catch(e){}
+ API_PROVIDER_IDS.forEach(function(id){
+  try{apiKeys[id]=(localStorage.getItem(API_KEY_PREFIX+id)||"").trim()}catch(e){apiKeys[id]=""}});
+}
+function persistApiKey(id){
+ if(API_PROVIDER_IDS.indexOf(id)===-1)return false;
+ try{var v=(apiKeys[id]||"").trim();apiKeys[id]=v;
+  if(v)localStorage.setItem(API_KEY_PREFIX+id,v);
+  else localStorage.removeItem(API_KEY_PREFIX+id);
+  return true}catch(e){return false}
+}
+function persistAllApiKeys(){var ok=true;API_PROVIDER_IDS.forEach(function(id){if(!persistApiKey(id))ok=false});return ok}
+function clearStoredApiKey(id){apiKeys[id]="";try{localStorage.removeItem(API_KEY_PREFIX+id)}catch(e){}}
+function clearAllStoredApiKeys(){
+ API_PROVIDER_IDS.forEach(function(id){apiKeys[id]="";try{localStorage.removeItem(API_KEY_PREFIX+id)}catch(e){}});
+ try{localStorage.removeItem(KEY_KEY)}catch(e){}
+}
+loadApiKeys();
 function syncProfile(){var u=activeUser();if(u)data.profile={name:u.name,avatar:u.avatar,color:u.color,persona:u.persona||""}}
 function save(){syncProfile();try{localStorage.setItem(DATA_KEY,JSON.stringify(data));return true}catch(e){toast("儲存失敗：儲存空間不足，可能是桌布或頭像圖片太大");return false}}
 /* ===== Helpers ===== */
@@ -857,8 +888,9 @@ document.querySelectorAll(".thread").forEach(function(el){el.style.display=el.te
 /* ===== Universal AI API adapters (browser-direct, no backend proxy) =====
    Chat code only calls callChat()/fetchModels(); each provider adapter below
    owns its endpoint shape, auth headers and payload format, so adding a
-   provider later means adding one entry here. Keys live only in apiKeys
-   (page memory) and are sent only to the provider the user selected. */
+   provider later means adding one entry here. Keys are loaded from this
+   browser's localStorage into apiKeys and are sent only to the provider
+   the user selected. */
 var PROVIDERS=[
  {id:"openai",name:"OpenAI",protocol:"openai",desc:"官方 API · Bearer 驗證"},
  {id:"gemini",name:"Google Gemini",protocol:"gemini",desc:"官方 API · x-goog-api-key 標頭"},
@@ -1595,8 +1627,8 @@ function viewSettings(){
  $("#importBtn").onclick=function(){$("#importPicker").click()};
  $("#clearAllBtn").onclick=function(){
   confirmSheet("清除全部本機資料？","聊天紀錄、角色、用戶人設、動態、備忘錄與設定都會從這台裝置的瀏覽器刪除，API Key 也會一併清除。無法復原，建議先匯出備份。","全部清除",true,function(){
-   try{localStorage.removeItem(DATA_KEY);localStorage.removeItem(KEY_KEY)}catch(e){}
-   Object.keys(apiKeys).forEach(function(k){apiKeys[k]=""});modelCache={};connStatus={state:"idle",text:""};
+   try{localStorage.removeItem(DATA_KEY)}catch(e){}
+   clearAllStoredApiKeys();modelCache={};connStatus={state:"idle",text:""};
    data=defaults();save();applyAppearance();applyWallpaper();renderHome();renderView();toast("已清除全部資料")});
  };
 }
@@ -1614,7 +1646,7 @@ function viewApiSettings(){
   '<span style="display:block;color:var(--sub);font-size:13px;margin-top:1px">'+p.desc+"</span></span>"+
   (on?'<span style="color:var(--accent);display:grid;place-items:center;width:24px;height:24px">'+icon("i-check")+"</span>":"")+"</button>";
  }).join("")+"</div>"+
- '<p class="group-note">切換供應商時，各自的 Endpoint 與模型會分開保留；密鑰也分開放在本次頁面記憶體，不會混用。</p>'+
+ '<p class="group-note">切換供應商時，各自的 Endpoint、模型與 API Key 會分開保留在這台裝置的瀏覽器裡，不會混用，重新整理也不會消失。</p>'+
 
  '<p class="group-label">'+esc(meta.name)+' 連接設定</p><div class="group">'+
  (data.settings.provider==="custom"?
@@ -1623,7 +1655,7 @@ function viewApiSettings(){
     return '<option value="'+o[0]+'"'+(cfg.protocol===o[0]?" selected":"")+">"+o[1]+"</option>"}).join("")+"</select></div>":"")+
  '<div class="field"><label for="fEndpoint">Endpoint（API 地址）</label>'+
   '<input id="fEndpoint" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://api.example.com/v1" value="'+esc(cfg.endpoint)+'"></div>'+
- '<div class="field"><label for="fKey">API Key（只保留在本次頁面，重新整理需重填）</label>'+
+ '<div class="field"><label for="fKey">API Key（存在這台裝置的瀏覽器，重新整理不會消失）</label>'+
   '<div class="keyrow"><input id="fKey" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="貼上你的 API Key" value="'+esc(providerKey())+'">'+
   '<button class="eye" id="eyeBtn" aria-label="顯示或隱藏密鑰">顯示</button></div></div>'+
  (data.settings.provider==="custom"?
@@ -1636,6 +1668,7 @@ function viewApiSettings(){
  '<div class="field"><label for="fModel">模型名稱（也可手動輸入）</label>'+
   '<input id="fModel" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="例如 gpt-4o-mini" value="'+esc(cfg.model)+'"></div>'+
  "</div>"+
+ '<p class="group-note">API Key 只存在這台裝置的瀏覽器，不會上傳到本站，完整備份也不包含；共用裝置請用完清除 Key。</p>'+
  '<div class="status-box show '+statusCls+'" id="connBox">目前狀態：'+esc(connLabel())+"</div>"+
  '<button class="btn ghost" id="fetchModelsBtn">取得模型清單</button>'+
  '<button class="btn" id="testBtn">測試連線</button>'+
@@ -1652,9 +1685,9 @@ function viewApiSettings(){
  "</div>"+
 
  '<p class="group-label">安全說明</p><div class="group"><div style="padding:15px 16px;font-size:14px;line-height:1.8;color:var(--text)">'+
- "這是公開靜態網頁版，<b>沒有後端伺服器、也沒有代理</b>。你的瀏覽器會直接連到你選的供應商，API Key 只保留在本次頁面的記憶體裡、只送往該供應商，不會寫入網頁程式碼、不會存入 localStorage，重新整理或關閉頁面後就需要重新填寫。<br><br>"+
- "聊天紀錄、角色與非密鑰設定只存在你自己瀏覽器的網站資料中，不會傳到本站；同一個連結給別人開，他們看到的是他們自己的資料。<br><br>"+
- "若供應商不允許瀏覽器直接連接（CORS），連線會失敗——這是瀏覽器安全限制，換一個允許跨域的接口即可。請不要在共用裝置上使用自己的密鑰，用完記得按下方「清除 API Key」或直接關閉頁面。"+
+ "這是公開靜態網頁版，<b>沒有後端伺服器、也沒有代理</b>。你的瀏覽器會直接連到你選的供應商；API Key 跟 Endpoint 一樣，只存在這台裝置瀏覽器的 localStorage 裡、只送往該供應商，不會寫入網頁程式碼、不會上傳到本站，重新整理不會消失，完整備份也不包含 API Key。<br><br>"+
+ "聊天紀錄、角色、API Key 與其他設定只存在你自己瀏覽器的網站資料中，不會傳到本站；同一個連結給別人開，他們看到的是他們自己的資料。<br><br>"+
+ "若供應商不允許瀏覽器直接連接（CORS），連線會失敗——這是瀏覽器安全限制，換一個允許跨域的接口即可。共用裝置請不要留著自己的密鑰，用完記得按下方「清除目前供應商的 API Key」；清除後重新整理也不會回來。"+
  "</div></div>"+
  '<button class="btn danger" id="clearKeyBtn">清除目前供應商的 API Key</button>'+
  "</div>";
@@ -1662,10 +1695,14 @@ function viewApiSettings(){
  function setStatus(state,text){connStatus={state:state,text:text};
   var box=$("#connBox");if(box){box.className="status-box show "+(state==="ok"?"ok":state==="err"?"err":"info");box.textContent=text}}
  function invalidate(){if(connStatus.state!=="idle")setStatus("idle","目前狀態：設定已變更，請重新測試連線")}
+ function syncKeyFromField(){var i=$("#fKey");if(i){apiKeys[data.settings.provider]=i.value.trim();return persistApiKey(data.settings.provider)}return true}
  document.querySelectorAll("[data-provider]").forEach(function(b){b.onclick=function(){
+  syncKeyFromField();
   data.settings.provider=b.dataset.provider;connStatus={state:"idle",text:""};save();renderView();renderHome()}});
  $("#fEndpoint").addEventListener("input",function(e){cfg.endpoint=e.target.value;save();invalidate()});
- $("#fKey").addEventListener("input",function(e){apiKeys[data.settings.provider]=e.target.value.trim();invalidate();renderHome()});
+ $("#fKey").addEventListener("input",function(e){apiKeys[data.settings.provider]=e.target.value.trim();
+  if(!persistApiKey(data.settings.provider))toast("API Key 儲存失敗：瀏覽器儲存空間不足");
+  invalidate();renderHome()});
  $("#eyeBtn").onclick=function(){var i=$("#fKey");var show=i.type==="password";i.type=show?"text":"password";this.textContent=show?"隱藏":"顯示"};
  var fp=$("#fProtocol");if(fp)fp.onchange=function(){cfg.protocol=fp.value;save();invalidate()};
  var fh=$("#fAuthHeader");if(fh)fh.addEventListener("input",function(){cfg.authHeader=fh.value;save();invalidate()});
@@ -1686,7 +1723,7 @@ function viewApiSettings(){
   page.scrollTo({top:Math.max(0,top),behavior:"smooth"});
  }
  async function doFetchModels(fromTest){
-  blurActive();
+  blurActive();syncKeyFromField();
   var btn=$(fromTest?"#testBtn":"#fetchModelsBtn");
   var orig=btn.textContent;btn.disabled=true;btn.textContent="連線中…";
   setStatus("idle","正在向 "+meta.name+" 取得模型清單…");
@@ -1712,12 +1749,16 @@ function viewApiSettings(){
  /* Stay on this page after saving so settings can be edited and saved
     again; blur first so the keyboard drops and the back button (and the
     完成 button below) is reachable. The toast never intercepts touches. */
- $("#saveBtn").onclick=function(){blurActive();if(save())toast("設定已儲存（不含 API Key）");renderHome()};
+ $("#saveBtn").onclick=function(){blurActive();var keyOk=syncKeyFromField()&&persistAllApiKeys();
+  if(save()&&keyOk)toast("設定已儲存，API Key 已存在這台裝置的瀏覽器");
+  else if(!keyOk)toast("API Key 儲存失敗：瀏覽器儲存空間不足");
+  renderHome()};
  $("#apiDoneBtn").onclick=function(){goBack()};
  $("#clearKeyBtn").onclick=function(){
   blurActive();
-  apiKeys[data.settings.provider]="";connStatus={state:"idle",text:""};
-  var i=$("#fKey");if(i)i.value="";setStatus("idle","目前狀態：已清除 "+meta.name+" 的 API Key");renderHome();toast("已清除密鑰")};
+  clearStoredApiKey(data.settings.provider);connStatus={state:"idle",text:""};
+  var i=$("#fKey");if(i){i.value="";i.type="password"}var eye=$("#eyeBtn");if(eye)eye.textContent="顯示";
+  setStatus("idle","目前狀態：已清除 "+meta.name+" 的 API Key");renderHome();toast("已清除密鑰")};
 }
 var pendingMemoryImport=null;
 function parseMemoryImport(rawText,fileName){
@@ -1752,7 +1793,12 @@ f.text().then(function(t){cb(f.name,t,f.size)},function(){toast("這個檔案讀
 });
 function exportBackup(){
  syncProfile();
- var copy=JSON.parse(JSON.stringify(data)); /* contains no key by design */
+ var copy=JSON.parse(JSON.stringify(data));
+ /* Keys live in separate localStorage slots, never in data; strip any
+    key-like field defensively so a backup can never carry a key. */
+ if(copy.settings){delete copy.settings.apiKey;delete copy.settings.apiKeys;delete copy.settings.key;
+  if(copy.settings.providers)Object.keys(copy.settings.providers).forEach(function(k){
+   var pc=copy.settings.providers[k];delete pc.apiKey;delete pc.apiKeys;delete pc.key;delete pc.token})}
  var blob=new Blob([JSON.stringify({app:"ios-mini-phone",exportedAt:new Date().toISOString(),data:copy},null,2)],{type:"application/json"});
  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download="小米機備份-"+new Date().toISOString().slice(0,10)+".json";
