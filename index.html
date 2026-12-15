@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FDF8EE">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>小米機</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--top-pad:env(safe-area-inset-top,0px);--bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--font-serif:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",Georgia,"Times New Roman",serif;--font-time:Georgia,"Songti TC","Noto Serif TC","Source Han Serif TC","Times New Roman",serif;--font-hand:"Snell Roundhand","Apple Chancery","Segoe Script","Bradley Hand","DFKai-SB","KaiTi",cursive}
+:root{--chrome:#FDF8EE;--top-pad:env(safe-area-inset-top,0px);--bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--font-serif:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",Georgia,"Times New Roman",serif;--font-time:Georgia,"Songti TC","Noto Serif TC","Source Han Serif TC","Times New Roman",serif;--font-hand:"Snell Roundhand","Apple Chancery","Segoe Script","Bradley Hand","DFKai-SB","KaiTi",cursive}
 html,body{height:100%}
-body{margin:0;font-family:var(--font-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:#FDF8EE;color:#40382E;overflow:hidden}
+html{background:var(--chrome);transition:background-color .35s}
+body{margin:0;font-family:var(--font-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:var(--chrome);transition:background-color .35s;color:#40382E;overflow:hidden}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0;background:none;color:inherit}
 button,[role=button],select,input:not([type=checkbox]){min-height:36px}
@@ -204,9 +206,9 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .navbar .row.row-left .back-btn{width:36px;min-width:36px}
 .navbar .row.row-left .chat-head{flex:1;min-width:0}
 .chat-head{display:flex;align-items:center;gap:10px;min-width:0;padding:2px 0}
-.chat-head .avatar{width:40px;height:40px;font-size:16px;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.chat-head .avatar{width:40px;height:40px;font-size:17px;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 4px 12px rgba(0,0,0,.12)}
 .chat-head .nm{font-size:17px;font-weight:600;letter-spacing:.01em;display:block;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
-.chat-scroll{flex:1;min-height:0;overflow-y:auto;padding:16px 16px 14px;overscroll-behavior:contain}
+.chat-scroll{flex:1;min-height:0;overflow-y:auto;padding:14px 14px 12px;overscroll-behavior:contain}
 .chat-notice{display:none;flex:none;margin:8px 14px 8px;background:rgba(255,253,248,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 22px rgba(96,78,58,.08),inset 0 1px 0 rgba(255,255,255,.65);color:var(--text);border-radius:20px;padding:11px 15px;font-size:13px;line-height:1.6;align-items:center;gap:10px}
 .screen[data-theme=dark] .chat-notice{background:rgba(58,49,40,.66);border-color:rgba(255,240,220,.18)}
 .chat-notice.show{display:flex}
@@ -214,37 +216,43 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .chat-notice button{color:var(--accent);font-weight:700;flex:none;padding:7px 12px;min-height:36px;border-radius:99px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7)}
 .screen[data-theme=dark] .chat-notice button{background:rgba(255,240,220,.1);border-color:rgba(255,240,220,.18)}
 .chat-scroll::-webkit-scrollbar{display:none}
-.chat-empty{text-align:center;color:var(--sub);opacity:.5;font-family:var(--font-serif);font-size:13.5px;letter-spacing:.16em;text-indent:.16em;margin-top:20vh}
-.daysep{display:flex;align-items:center;gap:14px;text-align:center;color:var(--sub);opacity:.85;font-family:var(--font-serif);font-size:12px;letter-spacing:.18em;text-indent:.18em;font-variant-numeric:tabular-nums;margin:20px 6px 14px;font-weight:500}
-.daysep::before,.daysep::after{content:"";flex:1;height:.5px;background:var(--line);opacity:.7}
+.chat-empty{text-align:center;color:var(--sub);opacity:.5;font-family:var(--font-sans);font-size:13.5px;letter-spacing:.02em;margin-top:20vh}
+/* Day separator: plain centred grey system-sans text ("12月8日 12:53"),
+   no side rules, no 今天/下午 wording. */
+.daysep{text-align:center;color:var(--sub);font-family:var(--font-sans);font-size:12.5px;letter-spacing:.02em;font-variant-numeric:tabular-nums;margin:20px 6px 14px;font-weight:400}
 .chat-scroll>.daysep:first-child{margin-top:4px}
-.msgrow{display:flex;margin:3px 0;align-items:flex-end;gap:7px}
-.msgrow.turn{margin-top:17px}
+.msgrow{display:flex;margin:2px 0;align-items:flex-end;gap:7px}
+.msgrow.turn{margin-top:14px}
 .daysep+.msgrow.turn{margin-top:2px}
 .chat-scroll>.msgrow:first-child{margin-top:0}
 .msgrow.me{justify-content:flex-end}
 /* Avatar column: shown beside the first bubble of a run, kept as an empty
    spacer for later bubbles so every bubble edge lines up. */
-.msg-ava{width:34px;height:34px;flex:none;align-self:flex-start;margin-top:1px}
-.msg-ava .avatar{width:34px;height:34px;font-size:14px;border:1px solid rgba(0,0,0,.05);box-shadow:0 3px 9px rgba(0,0,0,.1)}
-.bubble{max-width:72%;padding:11px 16px 12px;border-radius:24px;font-size:16px;line-height:1.62;letter-spacing:.012em;word-break:break-word;white-space:pre-wrap;position:relative}
-.bubble.them{color:var(--text);background:linear-gradient(165deg,rgba(255,255,255,.78),rgba(255,250,240,.58));border:1px solid rgba(255,255,255,.82);border-bottom-left-radius:8px;box-shadow:0 6px 18px rgba(96,78,58,.07),inset 0 1px 0 rgba(255,255,255,.75)}
+.msg-ava{width:38px;height:38px;flex:none;align-self:flex-start;margin-top:1px}
+.msg-ava .avatar{width:38px;height:38px;font-size:15px;border:1px solid rgba(0,0,0,.05);box-shadow:0 3px 9px rgba(0,0,0,.1)}
+/* Bubble + its small time stack in one column so the time sits under
+   the bubble, aligned to the bubble's outer edge (own messages
+   bottom-right, the other side bottom-left) and never under the
+   avatar column. The column carries the 68% cap the bubble used to. */
+.msg-col{display:flex;flex-direction:column;align-items:flex-start;max-width:68%;min-width:0}
+.msgrow.me .msg-col{align-items:flex-end}
+.msg-col .bubble{max-width:100%}
+.bubble{max-width:68%;padding:8px 14px;border-radius:19px;font-family:var(--font-sans);font-size:14.5px;line-height:1.42;letter-spacing:.012em;word-break:break-word;white-space:pre-wrap;position:relative}
+.bubble.them{color:var(--text);background:linear-gradient(165deg,rgba(255,255,255,.78),rgba(255,250,240,.58));border:1px solid rgba(255,255,255,.82);box-shadow:0 6px 18px rgba(96,78,58,.07),inset 0 1px 0 rgba(255,255,255,.75)}
 .screen[data-theme=dark] .bubble.them{background:linear-gradient(165deg,rgba(74,62,49,.78),rgba(58,49,40,.66));border-color:rgba(255,240,220,.16);box-shadow:0 6px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,240,220,.12)}
-.bubble.me{background:linear-gradient(155deg,#EFCEA9,#E2B98D);color:#4A3520;border:1px solid rgba(255,255,255,.65);border-bottom-right-radius:8px;box-shadow:0 7px 18px rgba(160,116,72,.18),inset 0 1px 0 rgba(255,255,255,.6)}
+.bubble.me{background:linear-gradient(155deg,#EFCEA9,#E2B98D);color:#4A3520;border:1px solid rgba(255,255,255,.65);box-shadow:0 7px 18px rgba(160,116,72,.18),inset 0 1px 0 rgba(255,255,255,.6)}
 .screen[data-theme=dark] .bubble.me{background:linear-gradient(155deg,#C9A173,#B08758);color:#2E2115;border-color:rgba(255,240,220,.3)}
-.msgrow.grp-prev .bubble.them{border-top-left-radius:10px}
-.msgrow.grp-prev .bubble.me{border-top-right-radius:10px}
-.msgrow.grp-next .bubble.them{border-bottom-left-radius:10px}
-.msgrow.grp-next .bubble.me{border-bottom-right-radius:10px}
-.bubble.sys{background:rgba(255,253,248,.6);backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);color:var(--sub);font-size:13px;max-width:88%;margin:6px auto;text-align:center;border-radius:19px;line-height:1.65;padding:10px 16px}
+/* Every bubble keeps the same capsule radius on all four corners —
+   consecutive bubbles no longer flatten their adjoining corners. */
+.bubble.sys{background:rgba(255,253,248,.6);backdrop-filter:blur(14px) saturate(1.35);-webkit-backdrop-filter:blur(14px) saturate(1.35);border:1px solid rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.6);color:var(--sub);font-size:12.5px;max-width:88%;margin:6px auto;text-align:center;border-radius:15px;line-height:1.55;padding:7px 12px}
 .screen[data-theme=dark] .bubble.sys{background:rgba(58,49,40,.62);border-color:rgba(255,240,220,.16)}
-.bubble code{background:rgba(127,110,88,.25);padding:1px 5px;border-radius:5px;font-size:14px}
+.bubble code{background:rgba(127,110,88,.25);padding:1px 5px;border-radius:5px;font-size:12.5px}
  .bubble{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s}
  .bubble.pressing{transform:scale(.96);filter:brightness(.95)}
  .bubble:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
  .chat-scroll.selecting .msgrow{align-items:center}
  .chat-scroll.selecting .msgrow.me{justify-content:flex-start}
- .chat-scroll.selecting .msgrow.me .msg-time{margin-left:auto}
+ .chat-scroll.selecting .msgrow.me .msg-col{margin-left:auto}
  .msgrow.selected .bubble{box-shadow:0 0 0 2px var(--accent)}
  .sel-check{width:25px;height:25px;border-radius:50%;border:1.5px solid rgba(125,111,94,.55);background:rgba(255,253,248,.65);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:transparent;display:grid;place-items:center;flex:none;align-self:center;transition:background .15s,border-color .15s}
  .sel-check svg{width:15px;height:15px}
@@ -263,12 +271,12 @@ input[type=range]{accent-color:var(--accent);width:100%}
 .mem-io-row button{flex:1}
 .mem-text{width:100%;border:0;background:transparent;color:var(--text);font-size:16px;line-height:1.65;padding:12px 16px;min-height:150px;resize:vertical;outline:none;display:block}
 .sheet textarea.edit-msg{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;padding:12px;min-height:110px;resize:vertical;outline:none;margin-bottom:14px}
-.msg-time{font-family:var(--font-serif);font-size:10.5px;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--sub);opacity:.72;flex:none;padding-bottom:4px;white-space:nowrap}
-.typing{display:flex;gap:5px;padding:15px 18px;align-items:center;animation:typingIn .25s ease-out}
+.msg-time{font-family:var(--font-sans);font-size:11px;line-height:1.3;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap;margin-top:3px;padding:0 2px}
+.typing{display:flex;gap:4px;padding:14px 16px;align-items:center;animation:typingIn .25s ease-out}
 .bubble.them.typing{background:#EDE3D3;border:1px solid rgba(96,78,58,.09);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
 .screen[data-theme=dark] .bubble.them.typing{background:#3A3128;border-color:rgba(255,240,220,.09);box-shadow:none}
 button.bubble.typing{font:inherit;text-align:left}
-.typing i{width:7px;height:7px;border-radius:50%;background:var(--accent);opacity:.45;animation:tp 1.2s infinite}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.45;animation:tp 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes tp{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-4px);opacity:.9}}
 @keyframes typingIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -755,11 +763,11 @@ vars, so day stays rice-white and night deep blue-black. */
 .nr-body{display:flex;gap:18px;margin-left:16px}
 .nr-line{width:3px;border-radius:99px;background:#D9D9DE;flex:none}
 .nr-note-wrap{display:flex;flex-direction:column;align-items:center;margin-left:26px;max-width:216px}
-.nr-note-bubble{position:relative;z-index:2;background:#E9E9EB;color:#111114;border-radius:22px;padding:12px 17px;font-size:16px;line-height:1.45;word-break:break-word;white-space:pre-wrap;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+.nr-note-bubble{position:relative;z-index:2;background:#E9E9EB;color:#111114;border-radius:17px;padding:8px 12px;font-size:14.5px;line-height:1.42;word-break:break-word;white-space:pre-wrap;box-shadow:0 4px 12px rgba(0,0,0,.05)}
 .nr-note-bubble::after{content:"";position:absolute;left:21px;bottom:-7px;width:13px;height:13px;border-radius:50%;background:#E9E9EB}
 .nr-note-bubble::before{content:"";position:absolute;left:14px;bottom:-15px;width:8px;height:8px;border-radius:50%;background:#E9E9EB}
 .note-reply .avatar.nr-user-ava{width:94px;height:94px;margin-top:-11px;border:2px solid #fff;box-shadow:0 6px 16px rgba(0,0,0,.13);position:relative;z-index:1}
-.nr-reply-row{display:flex;align-items:flex-end;gap:7px;margin-top:18px}
+.nr-reply-row{display:flex;align-items:flex-end;gap:6px;margin-top:14px}
 .note-reply.selected .bubble{box-shadow:0 0 0 2px var(--accent)}
 .chat-scroll.selecting .nr-reply-row{align-items:center}
 /* Messages appearance picker (訊息管理 > 外觀): segmented control inside
@@ -910,7 +918,7 @@ vars, so day stays rice-white and night deep blue-black. */
 @media(prefers-reduced-transparency:reduce){.profile-card,.icon,.dock,.dots,.navbar,.composer,.tabbar,.sheet,.lock .l-short{backdrop-filter:none;-webkit-backdrop-filter:none}.profile-card{background:rgba(255,250,240,.95)}.icon:not(.icon-img):not(.icon-photos),.dock,.dots{background:rgba(255,253,248,.94)}.lock .l-short{background:rgba(150,122,90,.65)}}
 @media(max-height:700px){.pc-cover{height:112px}.profile-card .avatar{width:96px;height:96px;margin-top:-48px}.pc-body{padding-bottom:22px}.pc-name{font-size:24px}.plain-clock{padding-top:16px}.hpage{gap:14px}.lock .l-time{font-size:clamp(76px,22vw,96px)}}
 @media(max-width:540px){
-.stage{padding:0;background:#FDF8EE}
+.stage{padding:0;background:var(--chrome)}
 .phone{width:100vw;height:calc(100dvh);min-height:0;border-radius:0;padding:0;box-shadow:none}
 .screen{border-radius:0}.appview{border-radius:0}
 .side-btn{display:none}
@@ -931,10 +939,14 @@ vars, so day stays rice-white and night deep blue-black. */
    so a messages-only day choice stays day even while the global mode
    is night (and vice versa). The stage/phone frame around the screen
    only darkens while an app is open and the phone is unlocked. */
-body.night:has(.screen.in-app):not(:has(.lock.show)){background:#05070B}
+/* The desktop stage/phone frame darkens at night; on a phone the app
+   fills the screen, so html/body/stage and the browser chrome instead
+   follow the current screen via --chrome / theme-color (syncChrome). */
+@media(min-width:541px){
 body.night:has(.screen.in-app):not(:has(.lock.show)) .stage{background:#05070B}
 body.night:has(.screen.in-app):not(:has(.lock.show)) .phone{background:#1D242F;box-shadow:0 34px 80px rgba(0,0,0,.55),0 4px 18px rgba(0,0,0,.4),inset 0 0 0 2px #2A303C,inset 0 0 0 5px #12161E}
 body.night:has(.screen.in-app):not(:has(.lock.show)) .side-btn{background:#2A303C}
+}
 .screen[data-theme=dark].in-app{background:#0A0D13}
 .screen[data-theme=dark]:not(.msg-bw){--bg:#0A0D13;--card:#171B24;--card2:#232936;--text:#F2F4F8;--sub:#98A2B3;--line:#2A303C;--accent:#DDE3EC;--on-accent:#141922;--green:#DDE3EC;--red:#FF7A72;--bubble-in:#232936;--nav:rgba(10,13,19,.94);--glass:rgba(23,27,36,.78);--glass-strong:#171B24;--glass-border:#2A303C;--sheet:#12161E;color-scheme:dark}
 .screen[data-theme=dark]:not(.msg-bw) .navbar{border-bottom-color:#2A303C}
@@ -1516,6 +1528,12 @@ function fmtDay(ts){var d=new Date(ts),t=new Date();var same=d.toDateString()===
  var y=new Date(t);y.setDate(t.getDate()-1);
  if(same)return "今天 "+fmtTime(ts); if(d.toDateString()===y.toDateString())return "昨天 "+fmtTime(ts);
  return d.toLocaleDateString("zh-TW",{month:"numeric",day:"numeric",weekday:"short"})+" "+fmtTime(ts)}
+/* Chat timestamps are 24-hour, no 上午/下午: the small time under a
+   bubble is "12:53" and the day separator is "12月8日 12:53" (the year
+   only appears for messages from another year). fmtTime/fmtDay above
+   stay as they are for the thread list and notes. */
+function fmtTime24(ts){var d=new Date(ts);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function fmtChatDay(ts){var d=new Date(ts);var y=d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+"年":"";return y+(d.getMonth()+1)+"月"+d.getDate()+"日 "+fmtTime24(ts)}
 function relTime(ts){var s=(Date.now()-ts)/1000;if(s<60)return"剛剛";if(s<3600)return Math.floor(s/60)+" 分鐘前";if(s<86400)return Math.floor(s/3600)+" 小時前";return fmtDay(ts)}
 /* English FB-style relative time, used only for Discover posts and their comments. */
 function relTimeEn(ts){var s=(Date.now()-ts)/1000;if(s<60)return"Just now";if(s<3600)return Math.floor(s/60)+"m";if(s<86400)return Math.floor(s/3600)+"h";if(s<604800)return Math.floor(s/86400)+"d";var d=new Date(ts),mon=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];return mon+" "+d.getDate()+(d.getFullYear()!==new Date().getFullYear()?", "+d.getFullYear():"")}
@@ -1587,6 +1605,7 @@ function applyAppearance(){
  var a=globalAppearance(),dark=a==="dark"||(a==="auto"&&window.matchMedia("(prefers-color-scheme: dark)").matches);
  $("#screen").dataset.theme=dark?"dark":"light";
  document.body.classList.toggle("night",dark);
+ syncChrome();
 }
 /* Messages appearance (訊息管理 > 外觀): auto (default, follows the
    system live via prefers-color-scheme) / light / dark. Scoped to the
@@ -1606,6 +1625,27 @@ function msgDarkResolved(){
 function applyMsgAppearance(){
  var scr=$("#screen");if(!scr)return;
  scr.classList.toggle("msg-dark",scr.classList.contains("msg-bw")&&msgDarkResolved());
+ syncChrome();
+}
+/* Browser chrome (Safari status/toolbar areas on a phone) follows the
+   current screen: rice-white on the lock/home screen, the open app's
+   own background otherwise (deep blue-black at night). Without this,
+   Safari tints its bars from the cream page background and a night
+   app looks shrunk between two cream bands. Called on every app,
+   day/night and lock change via applyAppearance/applyMsgAppearance,
+   goHome and lock/unlock. */
+function syncChrome(){
+ var scr=$("#screen");if(!scr)return;
+ var lock=$("#lock");
+ var locked=!!(lock&&lock.classList.contains("show")&&!lock.classList.contains("leaving"));
+ var color="#FDF8EE";
+ if(scr.classList.contains("in-app")&&!locked){
+  var bg=getComputedStyle(scr).getPropertyValue("--bg").trim();
+  if(bg)color=bg;
+ }
+ document.documentElement.style.setProperty("--chrome",color);
+ var meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.setAttribute("content",color);
 }
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
  applyAppearance();applyMsgAppearance();
@@ -1742,12 +1782,13 @@ function openApp(id,arg){currentApp=id;navStack=[{id:id,arg:arg}];$("#screen").c
 function pushView(id,arg){navStack.push({id:id,arg:arg});currentApp=id;renderView()}
 function goBack(){blurActive();if(navStack.length>1){navStack.pop();currentApp=navStack[navStack.length-1].id;renderView()}else goHome()}
 function openApiSettings(){apiSettingsTab="main";openApp("settings");pushView("apiSettings")}
-function goHome(){currentApp=null;navStack=[];chatUi=null;$("#screen").classList.remove("in-app","msg-bw","msg-dark","moment-detail");$("#composerHost").innerHTML="";renderHome()}
-function lockPhone(){var l=$("#lock");l.classList.remove("leaving");l.style.transform="";l.classList.add("show");tickClock();renderHome()}
+function goHome(){currentApp=null;navStack=[];chatUi=null;$("#screen").classList.remove("in-app","msg-bw","msg-dark","moment-detail");$("#composerHost").innerHTML="";syncChrome();renderHome()}
+function lockPhone(){var l=$("#lock");l.classList.remove("leaving");l.style.transform="";l.classList.add("show");syncChrome();tickClock();renderHome()}
 function unlockPhone(openId){
  var l=$("#lock");if(!l.classList.contains("show")||l.classList.contains("leaving"))return;
  l.style.transform="";l.classList.add("leaving");
  if(openId){if(openId==="moments"){msgTab="moments";openApp("messages")}else openApp(openId)}
+ syncChrome();
  if(chatUi)markChatSeen(chatUi.charId);
  setTimeout(function(){l.classList.remove("show","leaving")},460);
 }
@@ -3415,26 +3456,28 @@ if(chatDrafts[c.id]){input.value=chatDrafts[c.id];input.style.height=Math.min(in
  h.forEach(function(m,idx){
  var hasTs=!!(m.ts&&!isNaN(new Date(m.ts).getTime()));
  var day=hasTs?new Date(m.ts).toDateString():"";
- if(hasTs&&day!==lastDay){html+='<div class="daysep">'+esc(fmtDay(m.ts))+"</div>";lastDay=day}
+ if(hasTs&&day!==lastDay){html+='<div class="daysep">'+esc(fmtChatDay(m.ts))+"</div>";lastDay=day}
  var check=selectMode?'<span class="sel-check" aria-hidden="true">'+icon("i-check")+"</span>":"";
  var prevM=h[idx-1],nextM=h[idx+1];
  var samePrev=!!(prevM&&prevM.role===m.role&&m.role!=="sys"&&!m.noteReply&&(!hasTs||!prevM.ts||new Date(prevM.ts).toDateString()===day));
  var sameNext=!!(nextM&&nextM.role===m.role&&m.role!=="sys"&&!nextM.noteReply&&(!hasTs||!nextM.ts||new Date(nextM.ts).toDateString()===day));
  var rowCls="msgrow"+(m.role==="user"?" me":"")+(selected.has(idx)?" selected":"")+(samePrev?" grp-prev":" turn")+(sameNext?" grp-next":"");
  var attrs=' data-idx="'+idx+'" tabindex="0" role="button" aria-label="'+(selectMode?"選取訊息：":"訊息，長按開啟操作：")+esc(m.content.slice(0,40))+'"'+(selectMode?' aria-pressed="'+selected.has(idx)+'"':"");
- var time=(!sameNext||m.edited)?'<span class="msg-time">'+(hasTs&&!sameNext?fmtTime(m.ts):"")+(m.edited?(hasTs&&!sameNext?" · ":"")+"已編輯":"")+"</span>":"";
+ /* Small 24-hour time under the bubble (no 已讀); a run of consecutive
+    segments shows it only under the last one. 已編輯 still rides along. */
+ var time=(!sameNext||m.edited)?'<span class="msg-time">'+(hasTs&&!sameNext?fmtTime24(m.ts):"")+(m.edited?(hasTs&&!sameNext?" · ":"")+"已編輯":"")+"</span>":"";
  var ava=samePrev?'<span class="msg-ava" aria-hidden="true"></span>':'<span class="msg-ava" aria-hidden="true">'+avatarHtml(m.role==="user"?mePerson:c)+"</span>";
  if(m.role==="sys"){html+='<div class="'+rowCls+'" data-idx="'+idx+'">'+check+'<div class="bubble sys"'+attrs+">"+renderBubbleText(m.content)+"</div></div>"}
- else if(m.role==="user"){html+='<div class="'+rowCls+'" data-idx="'+idx+'">'+check+time+'<div class="bubble me"'+attrs+">"+renderBubbleText(m.content)+"</div>"+ava+"</div>"}
+ else if(m.role==="user"){html+='<div class="'+rowCls+'" data-idx="'+idx+'">'+check+'<div class="msg-col"><div class="bubble me"'+attrs+">"+renderBubbleText(m.content)+"</div>"+time+"</div>"+ava+"</div>"}
  else if(m.noteReply&&m.noteReply.text){
   html+='<div class="note-reply'+(selected.has(idx)?" selected":"")+'" data-idx="'+idx+'">'+
   '<div class="nr-head">回覆了你的便利貼</div>'+
   '<div class="nr-body"><span class="nr-line" aria-hidden="true"></span>'+
   '<span class="nr-note-wrap"><span class="nr-note-bubble">'+esc(m.noteReply.text)+"</span>"+
   avatarHtml(mePerson,"nr-user-ava")+"</span></div>"+
-  '<div class="nr-reply-row">'+check+ava+'<div class="bubble them"'+attrs+">"+renderBubbleText(m.content)+"</div>"+time+"</div></div>";
+  '<div class="nr-reply-row">'+check+ava+'<div class="msg-col"><div class="bubble them"'+attrs+">"+renderBubbleText(m.content)+"</div>"+time+"</div></div></div>";
  }
- else{html+='<div class="'+rowCls+'" data-idx="'+idx+'">'+check+ava+'<div class="bubble them"'+attrs+">"+renderBubbleText(m.content)+"</div>"+time+"</div>"}
+ else{html+='<div class="'+rowCls+'" data-idx="'+idx+'">'+check+ava+'<div class="msg-col"><div class="bubble them"'+attrs+">"+renderBubbleText(m.content)+"</div>"+time+"</div></div>"}
  });
   var generatingHere=sending&&sendingCharId===c.id;
   if(generatingHere){
