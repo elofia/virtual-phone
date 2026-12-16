@@ -167,6 +167,13 @@ button,[role=button],select,input:not([type=checkbox]){min-height:36px}
 .auto-delay-seg button{padding:8px 2px;font-size:13.5px;white-space:nowrap;color:var(--sub)}
 .auto-delay-seg button.on{background:linear-gradient(160deg,rgba(255,253,248,.96),rgba(243,221,194,.82));color:#5C4126;font-weight:700;box-shadow:0 4px 12px rgba(122,96,64,.16),inset 0 1px 0 rgba(255,255,255,.9)}
 .screen[data-theme=dark] .auto-delay-seg button.on{background:linear-gradient(160deg,rgba(96,78,58,.95),rgba(74,60,44,.9));color:#F3E3C8}
+.mem-depth-row{display:flex;align-items:center;gap:7px;flex:none;color:var(--sub);font-size:14px}
+.mem-depth-input{width:66px;height:40px;border:1px solid var(--line);border-radius:12px;background:var(--card2);color:var(--text);font-size:16px;font-weight:600;text-align:center;padding:0 6px;outline:none;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.mem-depth-input:focus{border-color:var(--accent);background:var(--card)}
+.mem-depth-input::-webkit-outer-spin-button,.mem-depth-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.mem-summary-row{display:flex;align-items:center;gap:12px}
+.mem-summary-note{color:var(--sub);font-size:13px;line-height:1.55;margin:0}
+.mem-organize-btn{padding:8px 14px}
 .auto-wait-row{display:flex;margin:10px 0 4px;padding-left:42px}
 .auto-wait{display:inline-flex;align-items:center;gap:9px;max-width:88%;padding:10px 15px;border-radius:99px;background:rgba(255,253,248,.58);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border:1px solid rgba(255,255,255,.75);box-shadow:0 6px 18px rgba(96,78,58,.07),inset 0 1px 0 rgba(255,255,255,.65);color:var(--sub);font-size:13px;line-height:1.45;text-align:left}
 .screen[data-theme=dark] .auto-wait{background:rgba(58,49,40,.62);border-color:rgba(255,240,220,.16)}
@@ -269,7 +276,6 @@ input[type=range]{accent-color:var(--accent);width:100%}
  .mem-preview{text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:13px 15px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow-y:auto;margin-bottom:14px}
 .mem-io-row{display:flex;gap:10px}
 .mem-io-row button{flex:1}
-.mem-text{width:100%;border:0;background:transparent;color:var(--text);font-size:16px;line-height:1.65;padding:12px 16px;min-height:150px;resize:vertical;outline:none;display:block}
 .sheet textarea.edit-msg{width:100%;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;padding:12px;min-height:110px;resize:vertical;outline:none;margin-bottom:14px}
 .msg-time{font-family:var(--font-sans);font-size:11px;line-height:1.3;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap;margin-top:3px;padding:0 2px}
 .typing{display:flex;gap:4px;padding:14px 16px;align-items:center;animation:typingIn .25s ease-out}
@@ -1132,19 +1138,51 @@ function defaults(){return{
  userPersonas:[{id:"user-main",name:"我",avatar:"",color:"#A87B4F",persona:"",bio:"",nickname:"",username:"user1234"}],
  activeUserId:"user-main",
  profileCard:{name:"user",bio:"長按以編輯內容",location:"倫敦",avatar:""},
- characters:[{id:"char-main",name:"米粒",nickname:"",remark:"",color:"#B07A5B",avatar:"",persona:"你是米粒，一個溫暖、自然、帶點幽默感的朋友。你用手機傳訊息的方式聊天：口語、簡短，通常 1 到 3 句，偶爾用表情符號但不過量。你會記得對話內容、主動關心對方，像真人朋友一樣，而不是客服或助理。不要自稱 AI，不要跳出角色。",allowEmoji:false,timeAware:true,memory:"",autoReply:false,autoReplyDelay:5,splitSend:true,unread:0,noteReply:true}],
+ characters:[{id:"char-main",name:"米粒",nickname:"",remark:"",color:"#B07A5B",avatar:"",persona:"你是米粒，一個溫暖、自然、帶點幽默感的朋友。你用手機傳訊息的方式聊天：口語、簡短，通常 1 到 3 句，偶爾用表情符號但不過量。你會記得對話內容、主動關心對方，像真人朋友一樣，而不是客服或助理。不要自稱 AI，不要跳出角色。",allowEmoji:false,timeAware:true,memory:"",memoryAuto:"",memoryRounds:20,memoryAutoSave:false,memorySummaryMode:"bubbles",memorySummaryBubbles:40,memorySummaryRounds:20,memoryPendingBubbles:0,memoryPendingRounds:0,memoryRoundOpen:false,memoryPendingDay:"",memorySummarizedUpToId:"",memoryAutoRetryAt:0,memoryAutoRetryDay:"",autoReply:false,autoReplyDelay:5,splitSend:true,unread:0,noteReply:true}],
  activeCharId:"char-main",
  chats:{"char-main":[]},
- stickyNote:null,stickyNoteQueue:[],momentCommentQueue:[],momentFeed:{trendingAt:0,latestCharAt:0,latestCharDay:""},
- moments:[],notes:[{id:"tut-welcome",tut:"welcome",title:"歡迎來到小米機（內含基礎設定步驟）",body:"這支小米機的資料都存在你自己的瀏覽器裡，不會傳到網站伺服器。\n\n開始前，先到「設定 > API 設定」填入 API 地址、密鑰和模型名稱，按「測試連線」確認可以連上，再回「訊息」跟角色聊天。API Key 跟 API 地址一樣，只存在這台裝置的瀏覽器裡，重新整理不會消失，也不會上傳到本站；完整備份不包含 API Key。共用裝置請用完到「設定 > API 設定」清除 Key。\n\n你也可以在「聯絡人」新增或修改角色人設，在「設定 > 用戶設定」建立你的用戶人設（AI 聊天時會讀取），在「相簿」換桌布，在「訊息」下方切到「發現」發文。記得偶爾到設定裡匯出備份，換裝置時可以匯入。",ts:Date.now()},{id:"tut-features",tut:"features",title:"功能介紹",body:"【功能小教學】\n・鎖屏：打開小米機會先看到鎖屏，向上輕掃（或點「向上輕掃以解鎖」）就能解鎖；左下圓形圖標直接進訊息，右下直接進相簿。想重新鎖定，點桌面第二頁的「鎖屏」圖標，或到「設定 > 鎖定畫面」。\n・桌面三頁：在主畫面左右滑動可以切換三頁桌面，下方小圓點也會跟著移動，點圓點也能跳頁。第一頁是無框時間與常用 App，第二頁是個人資料大框框與一排 App；長按大框框可以編輯它的頭像、名字、簡介與地點，它只是裝飾，跟「用戶設定」的人設分開，改它不會影響 AI 讀到的人設，第三頁是乾淨的空白頁，只留桌布。\n・桌布：預設背景是米白純色；到「相簿」可以換上「米白晨光」「杏桃奶油」「抹茶霧」三張桌布或其他款式，換的是桌面，鎖屏維持固定的底圖。\n・聊天／發現／我：進「訊息」後，用畫面最下方的小底欄切換「聊天」「發現」和「我」；發文和按讚在「發現」（Trending 看熱門、Latest 看最新、Mine 看自己發的）；點「分享這一刻⋯」會打開打字介面，可以附圖片，按取消草稿會留著，下次點開還在。「我」裡有你的頭像、狀態、我的收藏與貼圖。\n\n【返回與 AI 回覆小教學】\n・API 設定返回：進到「設定 > API 設定」後，左上角有箭頭返回鍵，點它就會回到設定主頁；「儲存設定」下方也有「完成，返回設定」，存完點它也能直接退出，不會卡在 API 介面裡。其他 App 的子頁左上角也都有返回鍵，點了就回到上一頁。\n・讓 AI 回覆：預設傳訊息後 AI 不會自動回覆，你可以連傳好幾則；想讓他回覆時，點輸入列上方右邊的 ✦ 圖標就好。也可以點對話右上角的 ⋯ 開啟「自動回覆」（每個角色分開設定），選立刻回覆，或傳出訊息後 5／10／15／20 秒再回覆；倒數期間傳新訊息會重新計時，連傳多則只回一次。倒數時點 ✦ 可以立刻回覆，點對話裡的等待提示可以取消這次自動回覆；離開對話頁倒數也會繼續，回覆完成後訊息列表會顯示預覽與未讀標記。輸入框裡還沒傳送的草稿不會被送出，也不會不見。還沒設定 API 時，點 ✦ 或自動回覆倒數結束會提示你先去「設定 > API 設定」填好。\n・分段發送與打字中：預設開啟，角色的回覆會像真人傳訊息一樣拆成幾則依序發出；生成時與每一段發出前，對話裡會出現三個點跳動的打字氣泡，最後一段發完才消失。等不及的話，點打字氣泡就能直接顯示全部。想讓某個角色一次講完，點對話右上角的 ⋯ 關閉「分段發送」就好（每個角色分開設定）。\n\n【訊息操作小教學】\n・長按訊息：在對話裡長按任一訊息泡泡（電腦上按右鍵），可以選取、多選、複製、編輯或刪除；進入選取模式後點訊息就能勾選，底部工具列會顯示已選數量並可刪除。編輯後的內容，之後 AI 回覆時會讀到新版。\n・表情符號：AI 預設不會使用表情符號。想讓他用的話，點對話右上角的 ⋯，在聊天設定裡開啟「允許表情符號」就好（每個角色分開設定）；關閉時，回覆裡的表情符號會被自動移除。\n・聊天設定與記憶冊：點對話右上角的 ⋯，可以編輯這個角色的「記憶冊」，寫下重要事實、關係與約定，也可以按「整理記憶」從對話整理進去（有設置副 API 就用副 API 總結記憶，沒有設置就用主 API；聊天永遠用主 API）。之後點 ✦ 回覆時，角色會讀取記憶冊加最近 30 則對話，不會把全部舊紀錄都塞進去。記憶冊存在你的瀏覽器；設定裡的完整備份會一起帶著每個角色的記憶，想單獨搬某個角色的記憶，可以在 ⋯ 裡用「匯出記憶／匯入記憶」。\n・時間觀念：同樣在 ⋯ 裡，預設開啟，角色會知道現在的日期、時間，以及距離上一則訊息多久；不想讓他知道的話可以關閉。\n・防 OOC：每次生成回覆時已內建防 OOC 指示，要求角色始終以人設的身分、性格與說話方式互動，並與用戶人設、記憶冊和近期對話保持一致，不自稱 AI、不跳出角色。把角色人設、用戶人設與記憶冊寫得越清楚，效果越好。\n・副 API：到「設定 > API 設定」上方切到「副 API」，可以另外設置一組供應商、地址、密鑰與模型（例如便宜一點的模型）。副 API 那欄有「啟用副 API」開關：開啟且設置完整時，整理記憶用副 API；關閉時就算填好了，也直接用主 API，下方設定只是變淡保留、不會被清除。第一次填完按「儲存設定」會自動開啟開關。沒有設置就用主 API；聊天永遠用主 API。副 API 連不上或出錯時，會跳出提示並改用主 API 整理記憶。主／副 API Key 都只存在這台裝置的瀏覽器，完整備份都不包含（開關狀態與副 API 非密鑰設定會包含）。想不用了，在副 API 頁按「清除副 API 設定」就會回到用主 API 整理記憶。\n\n【便利貼小教學】\n・便利貼：在「訊息」上方點你的頭像（標籤 You）可以發佈便利貼，也可以編輯或刪除。發佈後，便利貼回覆名單中開啟的角色會陸續在各自的對話裡回覆你，第一則約在 20～60 秒後，多位角色會故意錯開時間，不會同時回。編輯或刪除便利貼，會取消還沒發出的舊回覆；重新整理頁面，等待中的回覆也會繼續。\n・便利貼回覆名單：點「訊息」右上角的鉛筆圖標進入訊息管理，可以逐一開關哪些角色會回覆便利貼，默認全部開啟；新增角色在「聯絡人」裡加。便利貼與名單設定會包含在完整備份裡。\n・訊息外觀：點「訊息」右上角鉛筆圖標進訊息管理，可以選跟隨系統（默認）／日間／夜間，只套用到訊息介面（聊天、發現、我、對話、聊天設置、訊息管理、我的收藏與貼圖），桌面與其他 App 不受影響；但到「設定」切換日夜模式，會統一所有 App（包含訊息），鎖屏與桌面維持米白原樣、不跟著變，之後再到訊息單獨改就只改訊息。跟隨系統會即時跟著裝置的深色／淺色切換。選擇會存在你的瀏覽器，也包含在完整備份裡。\n・動態受眾：發文時點網名旁的圖標切換公開（地球圖標）、友限（雙人圖標，默認）或私人（鎖圖標），圖標會顯示在發佈時間旁邊。Trending 只出現公開貼文：大多是隨機網友、偶爾有通訊錄角色，愛心數約 100～1000，附約 3 則網友留言；你發的公開文有 20% 機率爆火進 Trending，沒爆火也會出現在 Latest 和 Mine，留言約 3 則、必有一位通訊錄角色，其餘隨機網友或角色。Latest 出現友限文（含自己）和通訊錄好友的公開文，友限愛心數約 1～100，留言只有好友、隨機出現；角色每天最多發約 2 則新動態。Mine 是你自己的全部動態，私人文只出現在 Mine，沒有留言、愛心也不會增加。公開貼文與角色動態是批次生成並快取的，不會每次進發現都花 token；沒設定 API 時不會生成貼文。\n・動態留言：友限文發佈後，會隨機有 1～3 位角色在動態下方留言，第一則約在 20～60 秒後，之後錯開時間陸續出現，不會同時來；刪除或隱藏動態會取消還沒發出的留言，重新整理也會繼續等。留言需要消耗 token，沒設定 API 時角色無法留言。\n・動態格式：發現的動態是貼文格式，字體大小固定，字少也不會放大；貼文下方可以按愛心、留言、收藏；點動態或留言圖標會進詳情頁，在下方打字框發表評論（Enter 或小飛機送出），點任一留言可以回覆他，再點一次取消回覆；自己留言不會觸發角色回覆、不花 token。點右上角 ⋯ 可以刪除自己的動態，角色或網友的動態可以隱藏或刪除。\n・我的收藏：在發現點貼文右下角的書籤收藏，之後到「我 > 我的收藏」查看；收藏的公開貼文在 Trending 刷新後也不會消失，取消收藏就會從收藏頁移除。\n・個性簽名與網名：發現頁上方會顯示「@用戶名」（默認 @user1234），點按可以更換發現封面背景，或點選單下方的紅字「刪除背景」回到沒背景狀態；封面下方會顯示你的大頭像、網名與個性簽名（簡介還沒填時顯示「未填寫簡介」）；到訊息下方「我」點頭像或名字，可以修改網名、個人簡介與用戶名（用戶名在個人簡介下方自己一格，@ 不能刪，改了發現上方會同步）；「設定 > 用戶設定」的人設編輯頁最下面也有網名欄，兩邊改的是同一個網名、互相同步。網名是獨立欄位，沒填就顯示人設原名，改網名不會影響原名，動態作者名會顯示網名。角色也可以在「聯絡人」編輯頁最下面設定網名，訊息列表、對話頂部與發現留言會顯示網名，原名仍保留在角色設定與人設裡。聊天備註在對話右上角 ⋯ 的第一欄，訊息列表與對話頂部優先顯示備註，其次網名。",ts:Date.now()}],
+ stickyNote:null,stickyNoteQueue:[],momentCommentQueue:[],momentFeed:{trendingAt:0,latestCharAt:0,latestCharDay:"",trendingAutoAt:0,latestAutoAt:0},
+ moments:[],notes:[{id:"tut-welcome",tut:"welcome",title:"歡迎來到小米機（內含基礎設定步驟）",body:"這支小米機的資料都存在你自己的瀏覽器裡，不會傳到網站伺服器。\n\n開始前，先到「設定 > API 設定」填入 API 地址、密鑰和模型名稱，按「測試連線」確認可以連上，再回「訊息」跟角色聊天。API Key 跟 API 地址一樣，只存在這台裝置的瀏覽器裡，重新整理不會消失，也不會上傳到本站；完整備份不包含 API Key。共用裝置請用完到「設定 > API 設定」清除 Key。\n\n你也可以在「聯絡人」新增或修改角色人設，在「設定 > 用戶設定」建立你的用戶人設（AI 聊天時會讀取），在「相簿」換桌布，在「訊息」下方切到「發現」發文。記得偶爾到設定裡匯出備份，換裝置時可以匯入。",ts:Date.now()},{id:"tut-features",tut:"features",title:"功能介紹",body:"【功能小教學】\n・鎖屏：打開小米機會先看到鎖屏，向上輕掃（或點「向上輕掃以解鎖」）就能解鎖；左下圓形圖標直接進訊息，右下直接進相簿。想重新鎖定，點桌面第二頁的「鎖屏」圖標，或到「設定 > 鎖定畫面」。\n・桌面三頁：在主畫面左右滑動可以切換三頁桌面，下方小圓點也會跟著移動，點圓點也能跳頁。第一頁是無框時間與常用 App，第二頁是個人資料大框框與一排 App；長按大框框可以編輯它的頭像、名字、簡介與地點，它只是裝飾，跟「用戶設定」的人設分開，改它不會影響 AI 讀到的人設，第三頁是乾淨的空白頁，只留桌布。\n・桌布：預設背景是米白純色；到「相簿」可以換上「米白晨光」「杏桃奶油」「抹茶霧」三張桌布或其他款式，換的是桌面，鎖屏維持固定的底圖。\n・聊天／發現／我：進「訊息」後，用畫面最下方的小底欄切換「聊天」「發現」和「我」；發文和按讚在「發現」（Trending 看熱門、Latest 看最新、Mine 看自己發的）；點「分享這一刻⋯」會打開打字介面，可以附圖片，按取消草稿會留著，下次點開還在。「我」裡有你的頭像、狀態、我的收藏與貼圖。\n\n【返回與 AI 回覆小教學】\n・API 設定返回：進到「設定 > API 設定」後，左上角有箭頭返回鍵，點它就會回到設定主頁；「儲存設定」下方也有「完成，返回設定」，存完點它也能直接退出，不會卡在 API 介面裡。其他 App 的子頁左上角也都有返回鍵，點了就回到上一頁。\n・讓 AI 回覆：預設傳訊息後 AI 不會自動回覆，你可以連傳好幾則；想讓他回覆時，點輸入列上方右邊的 ✦ 圖標就好。也可以點對話右上角的 ⋯ 開啟「自動回覆」（每個角色分開設定），選立刻回覆，或傳出訊息後 5／10／15／20 秒再回覆；倒數期間傳新訊息會重新計時，連傳多則只回一次。倒數時點 ✦ 可以立刻回覆，點對話裡的等待提示可以取消這次自動回覆；離開對話頁倒數也會繼續，回覆完成後訊息列表會顯示預覽與未讀標記。輸入框裡還沒傳送的草稿不會被送出，也不會不見。還沒設定 API 時，點 ✦ 或自動回覆倒數結束會提示你先去「設定 > API 設定」填好。\n・分段發送與打字中：預設開啟，角色的回覆會像真人傳訊息一樣拆成幾則依序發出；生成時與每一段發出前，對話裡會出現三個點跳動的打字氣泡，最後一段發完才消失。等不及的話，點打字氣泡就能直接顯示全部。想讓某個角色一次講完，點對話右上角的 ⋯ 關閉「分段發送」就好（每個角色分開設定）。\n\n【訊息操作小教學】\n・長按訊息：在對話裡長按任一訊息泡泡（電腦上按右鍵），可以選取、多選、複製、編輯或刪除；進入選取模式後點訊息就能勾選，底部工具列會顯示已選數量並可刪除。編輯後的內容，之後 AI 回覆時會讀到新版。\n・表情符號：AI 預設不會使用表情符號。想讓他用的話，點對話右上角的 ⋯，在聊天設定裡開啟「允許表情符號」就好（每個角色分開設定）；關閉時，回覆裡的表情符號會被自動移除。\n・聊天設定與記憶：點對話右上角的 ⋯，在備註下方的「記憶」夾裡可以自己填上下文深度（1～100 則，默認 20 則，填錯或空白會回到 20 則，每個角色分開設定，聊天與便利貼回覆都套用，分段訊息每段算一則；數值越高越連貫、token 消耗也越高），並開關自動總結（默認關閉，開啟後可選照條數、照輪或照天，總結頻率自己填（照條數默認 40 條、照輪默認 20 輪，一來一回算一輪；照天是跨日後第一次開啟或聊天時，若有未總結的對話就自動總結一次）；計數從上次總結後起算，自動在背景整理進長期記憶，整理失敗不會覆寫、也不會一直重試），也可以按「整理記憶」把對話整理進長期記憶；手動或自動總結都從尚未總結的第一則訊息開始記，只送尚未總結的對話加長期記憶，已總結過的不會重複送，沒有新對話時會提示不用整理（有設置副 API 就用副 API 總結記憶，沒有設置就用主 API；聊天永遠用主 API）。長期記憶與永久記憶不在這裡填寫，現有內容會保留，之後會由 App 管理；之後點 ✦ 回覆時，角色會讀取上下文深度內的訊息、永久記憶與長期記憶，不會把全部舊紀錄都塞進去。記憶、上下文深度與自動總結設定都存在你的瀏覽器；設定裡的完整備份會一起帶著每個角色的記憶與這些設定，想單獨搬某個角色的記憶，可以在 ⋯ 的「記憶」夾裡用「匯出記憶／匯入記憶」。\n・時間觀念：同樣在 ⋯ 裡，預設開啟，角色會知道現在的日期、時間，以及距離上一則訊息多久；不想讓他知道的話可以關閉。\n・防 OOC：每次生成回覆時已內建防 OOC 指示，要求角色始終以人設的身分、性格與說話方式互動，並與用戶人設、記憶冊和近期對話保持一致，不自稱 AI、不跳出角色。把角色人設與用戶人設寫得越清楚，效果越好。\n・副 API：到「設定 > API 設定」上方切到「副 API」，可以另外設置一組供應商、地址、密鑰與模型（例如便宜一點的模型）。副 API 那欄有「啟用副 API」開關：開啟且設置完整時，整理記憶用副 API；關閉時就算填好了，也直接用主 API，下方設定只是變淡保留、不會被清除。第一次填完按「儲存設定」會自動開啟開關。沒有設置就用主 API；聊天永遠用主 API。副 API 連不上或出錯時，會跳出提示並改用主 API 整理記憶。主／副 API Key 都只存在這台裝置的瀏覽器，完整備份都不包含（開關狀態與副 API 非密鑰設定會包含）。想不用了，在副 API 頁按「清除副 API 設定」就會回到用主 API 整理記憶。\n\n【便利貼小教學】\n・便利貼：在「訊息」上方點你的頭像（標籤 You）可以發佈便利貼，也可以編輯或刪除。發佈後，便利貼回覆名單中開啟的角色會陸續在各自的對話裡回覆你，第一則約在 20～60 秒後，多位角色會故意錯開時間，不會同時回。編輯或刪除便利貼，會取消還沒發出的舊回覆；重新整理頁面，等待中的回覆也會繼續。\n・便利貼回覆名單：點「訊息」右上角的鉛筆圖標進入訊息管理，可以逐一開關哪些角色會回覆便利貼，默認全部開啟；新增角色在「聯絡人」裡加。便利貼與名單設定會包含在完整備份裡。\n・訊息外觀：點「訊息」右上角鉛筆圖標進訊息管理，可以選跟隨系統（默認）／日間／夜間，只套用到訊息介面（聊天、發現、我、對話、聊天設置、訊息管理、我的收藏與貼圖），桌面與其他 App 不受影響；但到「設定」切換日夜模式，會統一所有 App（包含訊息），鎖屏與桌面維持米白原樣、不跟著變，之後再到訊息單獨改就只改訊息。跟隨系統會即時跟著裝置的深色／淺色切換。選擇會存在你的瀏覽器，也包含在完整備份裡。\n・動態受眾：發文時點網名旁的圖標切換公開（地球圖標）、友限（雙人圖標，默認）或私人（鎖圖標），圖標會顯示在發佈時間旁邊。Trending 只出現公開貼文：大多是隨機網友、偶爾有通訊錄角色，愛心數約 100～1000，附約 3 則網友留言；你發的公開文有 20% 機率爆火進 Trending，沒爆火也會出現在 Latest 和 Mine，留言約 3 則、必有一位通訊錄角色，其餘隨機網友或角色。Latest 出現友限文（含自己）和通訊錄好友的公開文，友限愛心數約 1～100，留言只有好友、隨機出現；角色每天最多發約 2 則新動態。Mine 是你自己的全部動態，私人文只出現在 Mine，沒有留言、愛心也不會增加。公開貼文與角色動態是批次生成並快取的，自動生成有 15 分鐘冷卻，冷卻內重開發現直接用快取、不重新生成，也不會每次進發現都花 token；沒設定 API 時不會生成貼文。\n・動態留言：友限文發佈後，會隨機有 1～3 位角色在動態下方留言，第一則約在 20～60 秒後，之後錯開時間陸續出現，不會同時來；刪除或隱藏動態會取消還沒發出的留言，重新整理也會繼續等。留言需要消耗 token，沒設定 API 時角色無法留言。\n・動態格式：發現的動態是貼文格式，字體大小固定，字少也不會放大；貼文下方可以按愛心、留言、收藏；點動態或留言圖標會進詳情頁，在下方打字框發表評論（Enter 或小飛機送出），點任一留言可以回覆他，再點一次取消回覆；自己發表評論不會觸發回覆、不花 token；點角色或網友的留言回覆他，被回覆者會回覆你，同一次生成還會順便帶來其他留言（總共約 2～4 則，公開文混網友與角色、友限文只有好友），錯開時間陸續出現，回覆自己的留言或私人動態都不會觸發，沒設定 API 時不會生成。點右上角 ⋯ 可以刪除自己的動態，角色或網友的動態可以隱藏或刪除。\n・我的收藏：在發現點貼文右下角的書籤收藏，之後到「我 > 我的收藏」查看；收藏的公開貼文在 Trending 刷新後也不會消失，取消收藏就會從收藏頁移除。\n・個性簽名與網名：發現頁上方會顯示「@用戶名」（默認 @user1234），點按可以更換發現封面背景，或點選單下方的紅字「刪除背景」回到沒背景狀態；封面下方會顯示你的大頭像、網名與個性簽名（簡介還沒填時顯示「未填寫簡介」）；到訊息下方「我」點頭像或名字，可以修改網名、個人簡介與用戶名（用戶名在個人簡介下方自己一格，@ 不能刪，改了發現上方會同步）；「設定 > 用戶設定」的人設編輯頁最下面也有網名欄，兩邊改的是同一個網名、互相同步。網名是獨立欄位，沒填就顯示人設原名，改網名不會影響原名，動態作者名會顯示網名。角色也可以在「聯絡人」編輯頁最下面設定網名，訊息列表、對話頂部與發現留言會顯示網名，原名仍保留在角色設定與人設裡。聊天備註在對話右上角 ⋯ 的第一欄，訊息列表與對話頂部優先顯示備註，其次網名。",ts:Date.now()}],
  settings:{provider:"compatible",providers:defaultProviders(),
   secondary:{provider:"compatible",enabled:false,hasBeenEnabled:false,providers:defaultProviders()},
-  temperature:0.8,maxTokens:800,wallpaper:"plain",wallpaperImg:"",discoverCoverImg:"",discoverCoverPos:{x:.5,y:.5,z:1},plainBgMigrated:true,appearance:"auto",msgAppearance:"auto",meStatus:"",stream:true}
+  temperature:0.8,maxTokens:800,wallpaper:"plain",wallpaperImg:"",discoverCoverImg:"",discoverCoverPos:{x:.5,y:.5,z:1},plainBgMigrated:true,contextDepthDefaultMigrated:true,autoSummaryDefaultMigrated:true,appearance:"auto",msgAppearance:"auto",meStatus:"",stream:true}
 }}
 function safeImg(v){return (typeof v==="string"&&/^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(v))?v:""}
 function safeColor(v,fallback){return (typeof v==="string"&&/^#[0-9a-fA-F]{3,8}$/.test(v))?v:fallback}
 function safeWpId(v){return ["plain","dawn","cream","matcha","aurora","peach","forest","ocean","rose","mono"].indexOf(v)>-1?v:"plain"}
 function safeAutoDelay(v){var n=Number(v);return [0,5,10,15,20].indexOf(n)>-1?n:5}
+/* 上下文深度 (context depth), per character (記憶夾): the user fills in
+   how many recent message bubbles to read (則, each split segment counts
+   as one), 1..100, default 20. Anything else falls back to 20. Stored in
+   the legacy c.memoryRounds field so old saves/backups keep their value. */
+function safeContextDepth(v){var n=Number(v);return (Number.isInteger(n)&&n>=1&&n<=100)?n:20}
+/* 自動總結 (auto-summary), per character: mode "bubbles" (照條數,
+   總結頻率 user-filled 5..200, default 40 條), "rounds" (照輪, 2..100,
+   default 20 輪; one user turn plus the reply is one round, split
+   segments count once), or "daily" (照天). Counts run from the
+   last successful summary; a manual organize resets them too. */
+function safeSummaryMode(v){return ["bubbles","rounds","daily"].indexOf(v)>-1?v:"bubbles"}
+function safeSummaryBubbles(v){var n=Number(v);return (Number.isInteger(n)&&n>=5&&n<=200)?n:40}
+function safeSummaryRounds(v){var n=Number(v);return (Number.isInteger(n)&&n>=2&&n<=100)?n:20}
+function localDayKey(ts){var d=new Date(ts||Date.now());function p(n){return (n<10?"0":"")+n}return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function safeDayKey(v){return (typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v))?v:""}
+/* Memory book, two zones: c.memory is the permanent-memory zone (the legacy
+field, so old books migrate into it untouched; organizing never
+overwrites it and never sends it out to be rewritten) and
+c.memoryAuto is the long-term-memory zone (the only zone organize /
+auto-save writes). Neither zone is user-edited in chat settings any
+more (a future app will manage them); replies still read both. */
+function memoryHandText(c){return String((c&&c.memory)||"").trim()}
+function memoryAutoText(c){return String((c&&c.memoryAuto)||"").trim()}
+function memoryBookText(c){
+var h=memoryHandText(c),a=memoryAutoText(c);
+if(h&&a)return "永久記憶：\n"+h+"\n\n長期記憶：\n"+a;
+return h||a;
+}
+function memoryPromptInfo(c){
+var t=memoryBookText(c);
+return t?"角色記憶冊（你長期記得的事，請自然運用，不要逐條複述、不要提及「記憶冊」）：\n"+t:"";
+}
 /* 用戶名 (username): independent per-persona handle shown as @name on
    Discover, separate from 網名. Stored without the @ (the prefix is
    fixed in the UI and cannot be deleted); empty falls back to the
@@ -1209,6 +1247,15 @@ d.notes=[welcome,features].concat(rest);
 }
 function migrate(raw){
  var d=defaults(); if(!raw||typeof raw!=="object")return d;
+ /* One-time: the previous build's untouched default was 15 (輪); the new
+    default is 20 則, so a stored 15 from before this change becomes 20.
+    Other stored values keep their number, now counted in 則. Once the
+    flag is saved, a user-filled 15 is kept as 15. */
+ var depthDefaultPending=!(raw.settings&&raw.settings.contextDepthDefaultMigrated===true);
+ /* One-time: auto-summary used to default on; it now defaults off, so
+    characters from before this change start off. Once the flag is
+    saved, a manually switched-on value is kept as on. */
+ var autoSummaryDefaultPending=!(raw.settings&&raw.settings.autoSummaryDefaultMigrated===true);
  /* v0 -> v1 and any future partial data: merge onto defaults so old saves keep working */
  if(raw.profile){d.profile=Object.assign(d.profile,raw.profile);d.profile.avatar=safeImg(d.profile.avatar);d.profile.color=safeColor(d.profile.color,"#A87B4F");d.profile.username=safeUsername(d.profile.username)}
 if(Array.isArray(raw.userPersonas)&&raw.userPersonas.length){
@@ -1249,6 +1296,11 @@ d.profile={name:au.name,avatar:au.avatar,color:au.color,persona:au.persona||"",b
   var arr=d.chats[k];if(!Array.isArray(arr))return;
   d.chats[k]=arr.filter(function(m){
    return !(m&&m.role==="sys"&&!m.edited&&DEFAULT_WELCOMES.indexOf(m.content)>-1);});
+  /* Stable message ids: the memory summary cursor points at the last
+     summarized message by id, so deleting/editing older messages can
+     never shift where the next summary starts. */
+  d.chats[k].forEach(function(m){
+   if(m&&(m.role==="user"||m.role==="assistant")&&(typeof m.id!=="string"||!m.id))m.id=uid();});
  });
  if(Array.isArray(raw.moments))d.moments=raw.moments.filter(function(m){return m&&typeof m==="object"}).map(function(m){m=Object.assign({},m);m.authorColor=safeColor(m.authorColor,"#A87B4F");
   /* FB-format fields: old moments have none of these, so they default
@@ -1282,7 +1334,9 @@ d.profile={name:au.name,avatar:au.avatar,color:au.color,persona:au.persona||"",b
  if(raw.momentFeed&&typeof raw.momentFeed==="object"){
   d.momentFeed={trendingAt:Number(raw.momentFeed.trendingAt)||0,
    latestCharAt:Number(raw.momentFeed.latestCharAt)||0,
-   latestCharDay:typeof raw.momentFeed.latestCharDay==="string"?raw.momentFeed.latestCharDay:""};
+   latestCharDay:typeof raw.momentFeed.latestCharDay==="string"?raw.momentFeed.latestCharDay:"",
+   trendingAutoAt:Number(raw.momentFeed.trendingAutoAt)||0,
+   latestAutoAt:Number(raw.momentFeed.latestAutoAt)||0};
  }
  if(Array.isArray(raw.notes)){d.notes=raw.notes;
 /* Already-split tutorial pair: temporarily merge it back into the
@@ -1359,6 +1413,57 @@ if(tut&&(tut.body||"").indexOf("分段發送")===-1){var splitTut="・分段發�
   if(tut&&(tut.body||"").indexOf("更換發現封面背景")===-1)tut.body=(tut.body||"").replace("・個性簽名與網名：發現頁封面下方","・個性簽名與網名：發現頁上方會顯示「@用戶名」（默認 @user1234），點按可以更換發現封面背景；封面下方");
   if(tut&&(tut.body||"").indexOf("更換發現封面背景")===-1)tut.body=(tut.body||"")+"\n・發現封面：點發現頁上方的「@用戶名」，可以更換發現封面背景；用戶名在「我 > 個人資料」的個人簡介下方自己一格，可以修改。";
   if(tut)tut.body=(tut.body||"").replace("點按可以更換發現封面背景；封面下方","點按可以更換發現封面背景，或點選單下方的紅字「刪除背景」回到沒背景狀態；封面下方").replace("可以更換發現封面背景；用戶名在","可以更換發現封面背景，或點選單下方的紅字「刪除背景」回到沒背景狀態；用戶名在");
+  if(tut&&(tut.body||"").indexOf("15 分鐘冷卻")===-1)tut.body=(tut.body||"").replace("公開貼文與角色動態是批次生成並快取的，不會每次進發現都花 token；沒設定 API 時不會生成貼文。","公開貼文與角色動態是批次生成並快取的，自動生成有 15 分鐘冷卻，冷卻內重開發現直接用快取、不重新生成，也不會每次進發現都花 token；沒設定 API 時不會生成貼文。");
+  if(tut)tut.body=(tut.body||"").replace(/最近 30 則對話/g,"最近 15 輪對話");
+  if(tut)tut.body=(tut.body||"").replace("點對話右上角的 ⋯，可以編輯這個角色的「記憶冊」","點對話右上角的 ⋯，在「記憶」夾裡可以編輯這個角色的「記憶冊」").replace("角色會讀取記憶冊加最近 15 輪對話","角色會讀取記憶冊加最近選定的輪數對話").replace(/可以在 ⋯ 裡用「匯出記憶／匯入記憶」/g,"可以在 ⋯ 的「記憶」夾裡用「匯出記憶／匯入記憶」");
+  if(tut&&(tut.body||"").indexOf("短期記憶輪數")===-1)tut.body=(tut.body||"").replace("・時間觀念：","・短期記憶與自動存：「記憶」夾裡可以選短期記憶輪數（10／15／20／30 輪，默認 15 輪，每個角色分開設定，聊天與便利貼回覆都套用），並開關自動總結（默認關閉，開啟後可選照條數、照輪或照天，總結頻率自己填（照條數默認 40 條、照輪默認 20 輪，一來一回算一輪；照天是跨日後第一次開啟或聊天時，若有未總結的對話就自動總結一次）；計數從上次總結後起算，自動在背景整理進長期記憶，整理失敗不會覆寫、也不會一直重試；手動整理後會重新累積）。記憶冊、輪數與自動存設定都會包含在完整備份裡。\n・時間觀念：");
+  if(tut&&(tut.body||"").indexOf("短期記憶輪數")===-1)tut.body=(tut.body||"")+"\n・短期記憶與自動存：「記憶」夾裡可以選短期記憶輪數（10／15／20／30 輪，默認 15 輪，每個角色分開設定，聊天與便利貼回覆都套用），並開關自動總結（默認關閉，開啟後可選照條數、照輪或照天，總結頻率自己填（照條數默認 40 條、照輪默認 20 輪，一來一回算一輪；照天是跨日後第一次開啟或聊天時，若有未總結的對話就自動總結一次）；計數從上次總結後起算，自動在背景整理進長期記憶，整理失敗不會覆寫、也不會一直重試；手動整理後會重新累積）。記憶冊、輪數與自動存設定都會包含在完整備份裡。";
+ if(tut)tut.body=(tut.body||"").replace(/手寫區/g,"永久記憶").replace(/自動整理區/g,"長期記憶");
+ if(tut&&(tut.body||"").indexOf("永久記憶")===-1)tut.body=(tut.body||"").replace("可以編輯這個角色的「記憶冊」，寫下重要事實、關係與約定，也可以按「整理記憶」從對話整理進去","可以編輯這個角色的「記憶冊」：永久記憶寫下重要事實、關係與約定（整理與自動存都不會覆寫、也不會送去改寫，舊版記憶都保留在這一區），也可以按「整理記憶」把對話整理進長期記憶（先供查看）").replace(/自動在背景整理進記憶冊/g,"自動在背景整理進長期記憶").replace("角色會讀取記憶冊加最近選定的輪數對話","角色會讀取短期輪數、永久記憶與長期記憶");
+ if(tut&&(tut.body||"").indexOf("永久記憶")===-1)tut.body=(tut.body||"")+"\n・記憶分永久與長期：永久記憶只有你能改，整理記憶與自動存都不會覆寫、也不會送去改寫，舊版記憶都保留在這裡；整理結果只寫進長期記憶，長期記憶先供查看。回覆時短期輪數、永久記憶與長期記憶都會讀。";
+  if(tut)tut.body=(tut.body||"")
+  .replace("・聊天設定與記憶冊：點對話右上角的 ⋯，在「記憶」夾裡可以編輯這個角色的「記憶冊」：永久記憶寫下重要事實、關係與約定（整理與自動存都不會覆寫、也不會送去改寫，舊版記憶都保留在這一區），也可以按「整理記憶」把對話整理進長期記憶（先供查看；","・聊天設定與記憶：點對話右上角的 ⋯，在「記憶」夾裡可以按「整理記憶」把對話整理進長期記憶（")
+  .replace("「記憶」夾裡還可以選短期記憶輪數","「記憶」夾裡還可以選上下文深度")
+  .replace("並開關自動存記憶（默認開啟：","並開關自動存記憶（默認關閉：")
+  .replace("在「記憶」夾裡可以自己填上下文深度","在備註下方的「記憶」夾裡可以自己填上下文深度")
+  .replace("・短期記憶與自動存：「記憶」夾裡可以選短期記憶輪數","・上下文深度與自動存：「記憶」夾裡可以選上下文深度")
+  .replace(/角色會讀取短期輪數、永久記憶與長期記憶/g,"角色會讀取上下文深度內的訊息、永久記憶與長期記憶")
+  .replace("不會把全部舊紀錄都塞進去。記憶冊、輪數與自動存設定","不會把全部舊紀錄都塞進去。長期記憶與永久記憶不在這裡填寫，現有內容會保留，之後會由 App 管理。記憶、上下文深度與自動存設定")
+  .replace("記憶冊存在你的瀏覽器；設定裡的完整備份","長期記憶與永久記憶不在這裡填寫，現有內容會保留，之後會由 App 管理。記憶存在你的瀏覽器；設定裡的完整備份")
+  .replace("記憶冊、輪數與自動存設定都會包含在完整備份裡","記憶、上下文深度與自動存設定都會包含在完整備份裡")
+  .replace("・記憶分永久與長期：永久記憶只有你能改，整理記憶與自動存都不會覆寫、也不會送去改寫，舊版記憶都保留在這裡；整理結果只寫進長期記憶，長期記憶先供查看。回覆時短期輪數、永久記憶與長期記憶都會讀。","・記憶分永久與長期：長期記憶與永久記憶不在這裡填寫，現有內容會保留，之後會由 App 管理；整理結果只寫進長期記憶。回覆時上下文深度內的對話、永久記憶與長期記憶都會讀。")
+  .replace(/把角色人設、用戶人設與記憶冊寫得越清楚/g,"把角色人設與用戶人設寫得越清楚")
+  .replace(/短期記憶輪數/g,"上下文深度");
+ if(tut&&(tut.body||"").indexOf("被回覆者會回覆你")===-1)tut.body=(tut.body||"").replace("自己留言不會觸發角色回覆、不花 token","自己發表評論不會觸發回覆、不花 token；點角色或網友的留言回覆他，被回覆者會回覆你，同一次生成還會順便帶來其他留言（總共約 2～4 則，公開文混網友與角色、友限文只有好友），錯開時間陸續出現，回覆自己的留言或私人動態都不會觸發，沒設定 API 時不會生成");
+ /* 上下文深度 is now user-filled in 則 (default 20), not a 10/15/20/30 輪 pick. */
+ if(tut)tut.body=(tut.body||"")
+  .replace(/可以選上下文深度/g,"可以自己填上下文深度")
+  .replace(/10／15／20／30 輪，默認 15 輪/g,"1～100 則，默認 20 則，填錯或空白會回到 20 則")
+  .replace(/上下文深度內的對話/g,"上下文深度內的訊息")
+  .replace(/最近 15 輪對話/g,"最近填寫則數的訊息")
+  .replace(/選定的輪數/g,"填寫的則數")
+  .replace(/短期輪數/g,"上下文深度內的訊息")
+  .replace(/默認 15 輪/g,"默認 20 則")
+  .replace(/輪數/g,"則數")
+  .replace(/費用也越高/g,"token 消耗也越高");
+ /* 自動存記憶 renamed 自動總結, with 照則數存／照輪數存／一天結束存 modes. */
+ if(tut)tut.body=(tut.body||"")
+  .replace(/照則數存（默認 20 輪/g,"照輪數存（默認 20 輪")
+  .replace(/累積 60 則泡泡後自動在背景整理進長期記憶/g,"開啟後可選照則數存（自己填次數，默認 40 則）、照輪數存（默認 20 輪，一來一回算一輪）或一天結束存（跨日後第一次開啟或聊天時，若有未總結的對話就自動總結一次），計數從上次總結後起算，自動在背景整理進長期記憶")
+  .replace(/自動存記憶/g,"自動總結")
+  .replace(/自動存設定/g,"自動總結設定")
+  .replace(/與自動存：/g,"與自動總結：")
+  .replace(/整理與自動存/g,"整理與自動總結");
+ /* Modes renamed 照條數／照輪／照天; the count field is 總結頻率. */
+ if(tut)tut.body=(tut.body||"")
+  .replace(/照則數存（自己填次數，默認 40 則）、照輪數存（默認 20 輪，一來一回算一輪）或一天結束存（/g,"照條數、照輪或照天，總結頻率自己填（照條數默認 40 條、照輪默認 20 輪，一來一回算一輪；照天是")
+  .replace(/照則數存/g,"照條數").replace(/照輪數存/g,"照輪").replace(/一天結束存/g,"照天");
+ if(tut&&(tut.body||"").indexOf("照條數")===-1)tut.body=(tut.body||"")+"\n・自動總結：在備註下方的「記憶」夾裡開啟「自動總結」（默認關閉），可選照條數、照輪或照天，總結頻率自己填（照條數默認 40 條、照輪默認 20 輪，一來一回算一輪；照天是跨日後第一次開啟或聊天時，若有未總結的對話就自動總結一次）；計數從上次總結後起算，整理失敗不會覆寫、也不會一直重試。";
+ /* Summaries now start at the first unsummarized message (cursor). */
+ if(tut&&(tut.body||"").indexOf("尚未總結的第一則")===-1)tut.body=(tut.body||"")
+  .replace("整理失敗不會覆寫、也不會一直重試；手動整理後會重新累積）","整理失敗不會覆寫、也不會一直重試）")
+  .replace("也可以按「整理記憶」把對話整理進長期記憶（","也可以按「整理記憶」把對話整理進長期記憶；手動或自動總結都從尚未總結的第一則訊息開始記，只送尚未總結的對話加長期記憶，已總結過的不會重複送，沒有新對話時會提示不用整理（");
+ if(tut&&(tut.body||"").indexOf("尚未總結的第一則")===-1)tut.body=(tut.body||"")+"\n・整理記憶：手動或自動總結都從尚未總結的第一則訊息開始記，只送尚未總結的對話加長期記憶，已總結過的不會重複送，沒有新對話時會提示不用整理。";
 }
  if(raw.settings){var rs=Object.assign({},raw.settings);delete rs.rememberKey;delete rs.apiKey;delete rs.apiKeys;delete rs.key;
   d.settings=Object.assign(d.settings,rs);
@@ -1405,7 +1510,24 @@ if(tut&&(tut.body||"").indexOf("分段發送")===-1){var splitTut="・分段發�
  var globalEmoji=rs.allowEmoji===true;delete d.settings.allowEmoji;
 d.characters.forEach(function(c){if(c.allowEmoji===undefined)c.allowEmoji=globalEmoji;c.allowEmoji=c.allowEmoji===true;c.timeAware=c.timeAware!==false;if(typeof c.memory!=="string")c.memory=""});
  }
- d.characters.forEach(function(c){c.nickname=typeof c.nickname==="string"?c.nickname.trim().slice(0,30):"";c.remark=typeof c.remark==="string"?c.remark.trim().slice(0,30):"";c.allowEmoji=c.allowEmoji===true;c.timeAware=c.timeAware!==false;if(typeof c.memory!=="string")c.memory="";c.autoReply=c.autoReply===true;c.autoReplyDelay=safeAutoDelay(c.autoReplyDelay);c.splitSend=c.splitSend!==false;c.unread=Math.max(0,parseInt(c.unread,10)||0);c.noteReply=c.noteReply!==false});
+ d.settings.contextDepthDefaultMigrated=true;
+ d.settings.autoSummaryDefaultMigrated=true;
+ d.characters.forEach(function(c){c.nickname=typeof c.nickname==="string"?c.nickname.trim().slice(0,30):"";c.remark=typeof c.remark==="string"?c.remark.trim().slice(0,30):"";c.allowEmoji=c.allowEmoji===true;c.timeAware=c.timeAware!==false;if(typeof c.memory!=="string")c.memory="";if(typeof c.memoryAuto!=="string")c.memoryAuto="";c.autoReply=c.autoReply===true;c.autoReplyDelay=safeAutoDelay(c.autoReplyDelay);c.splitSend=c.splitSend!==false;c.unread=Math.max(0,parseInt(c.unread,10)||0);c.noteReply=c.noteReply!==false;c.memoryRounds=(depthDefaultPending&&Number(c.memoryRounds)===15)?20:safeContextDepth(c.memoryRounds);c.memoryAutoSave=autoSummaryDefaultPending?false:(c.memoryAutoSave===true);c.memoryPendingBubbles=Math.max(0,parseInt(c.memoryPendingBubbles,10)||0);c.memoryAutoRetryAt=Math.max(0,parseInt(c.memoryAutoRetryAt,10)||0);
+c.memorySummaryMode=safeSummaryMode(c.memorySummaryMode);c.memorySummaryBubbles=safeSummaryBubbles(c.memorySummaryBubbles);c.memorySummaryRounds=safeSummaryRounds(c.memorySummaryRounds);
+c.memoryPendingRounds=(c.memoryPendingRounds===undefined)?Math.floor(c.memoryPendingBubbles/2):Math.max(0,parseInt(c.memoryPendingRounds,10)||0);
+c.memoryRoundOpen=c.memoryRoundOpen===true;c.memoryPendingDay=safeDayKey(c.memoryPendingDay);c.memoryAutoRetryDay=safeDayKey(c.memoryAutoRetryDay);
+if(typeof c.memorySummarizedUpToId!=="string"){
+ /* Legacy save without a cursor: infer it from the pending counter --
+    the last memoryPendingBubbles bubbles are the unsummarized tail, so
+    everything before them counts as already summarized. Nothing pending
+    but a long-term memory exists means the whole chat was summarized;
+    otherwise nothing has been summarized yet. */
+ var migMsgs=(d.chats[c.id]||[]).filter(function(m){return m&&(m.role==="user"||m.role==="assistant")});
+ if(c.memoryPendingBubbles>0&&migMsgs.length>c.memoryPendingBubbles)c.memorySummarizedUpToId=migMsgs[migMsgs.length-c.memoryPendingBubbles-1].id||"";
+ else if(c.memoryPendingBubbles===0&&String(c.memoryAuto||"").trim()&&migMsgs.length)c.memorySummarizedUpToId=migMsgs[migMsgs.length-1].id||"";
+ else c.memorySummarizedUpToId="";
+}
+if(c.memoryPendingBubbles>0&&!c.memoryPendingDay){var pendMsgs=(d.chats[c.id]||[]).filter(function(m){return m&&(m.role==="user"||m.role==="assistant")});var firstPend=pendMsgs[Math.max(0,pendMsgs.length-c.memoryPendingBubbles)];c.memoryPendingDay=localDayKey(firstPend&&firstPend.ts?firstPend.ts:Date.now());if(pendMsgs.length&&pendMsgs[pendMsgs.length-1].role==="user")c.memoryRoundOpen=true}});
  /* Sticky note (便利貼): one user note + its pending reply schedule.
     Both live in data, so localStorage persistence and the full backup
     carry them; queue entries for a deleted/edited note or a character
@@ -1440,7 +1562,7 @@ d.characters.forEach(function(c){if(c.allowEmoji===undefined)c.allowEmoji=global
    if(!q||typeof q!=="object")return;
    if(!d.moments.some(function(m){return m.id===q.momentId}))return;
    var due=Number(q.dueAt);if(!isFinite(due)||due<=0)return;
-   var kind=["char","npc","npcGenerate"].indexOf(q.kind)>-1?q.kind:"char";
+   var kind=["char","npc","npcGenerate","preset","replyGenerate"].indexOf(q.kind)>-1?q.kind:"char";
    if(kind==="char"){
     if(!d.characters.some(function(x){return x.id===q.charId}))return;
     var key=q.momentId+"|"+q.charId;if(seenMomentChar[key])return;
@@ -1451,6 +1573,34 @@ d.characters.forEach(function(c){if(c.allowEmoji===undefined)c.allowEmoji=global
     if(typeof q.text!=="string"||!q.text.trim())return;
     d.momentCommentQueue.push({id:String(q.id||uid()),kind:kind,momentId:q.momentId,charId:"",
      npcName:String(q.npcName||"路人").trim().slice(0,30)||"路人",text:q.text.trim().slice(0,600),
+     dueAt:due,createdAt:Number(q.createdAt)||Date.now()});
+   }else if(kind==="preset"){
+    if(typeof q.text!=="string"||!q.text.trim())return;
+    var pKind=q.charId?"char":"npc";
+    if(pKind==="char"&&!d.characters.some(function(x){return x.id===q.charId}))return;
+    var pNpc=pKind==="npc"?(String(q.npcName||q.name||"路人").trim().slice(0,30)||"路人"):"";
+    d.momentCommentQueue.push({id:String(q.id||uid()),kind:kind,momentId:q.momentId,
+     charId:pKind==="char"?q.charId:"",authorKind:pKind,npcName:pNpc,
+     name:String(q.name||pNpc||"角色").trim().slice(0,30)||"角色",
+     color:safeColor(q.color,pKind==="npc"?"#8FA3B8":"#B07A5B"),text:q.text.trim().slice(0,600),
+     replyToId:String(q.replyToId||""),replyToName:String(q.replyToName||"").trim().slice(0,30),
+     dueAt:due,createdAt:Number(q.createdAt)||Date.now()});
+   }else if(kind==="replyGenerate"){
+    var tKind=q.targetCharId?"char":"npc";
+    if(tKind==="char"&&!d.characters.some(function(x){return x.id===q.targetCharId}))return;
+    var slots=(Array.isArray(q.slots)?q.slots:[]).slice(0,3).map(function(sl){
+     if(sl&&sl.type==="char"&&d.characters.some(function(x){return x.id===sl.charId}))
+      return{type:"char",charId:sl.charId};
+     if(sl&&sl.type==="npc")return{type:"npc",charId:""};
+     return null}).filter(Boolean);
+    d.momentCommentQueue.push({id:String(q.id||uid()),kind:kind,momentId:q.momentId,charId:"",
+     userCommentId:String(q.userCommentId||""),targetCommentId:String(q.targetCommentId||""),
+     targetKind:tKind,targetCharId:tKind==="char"?q.targetCharId:"",
+     targetNpcName:tKind==="npc"?(String(q.targetNpcName||q.targetName||"路人").trim().slice(0,30)||"路人"):"",
+     targetName:String(q.targetName||"").trim().slice(0,30),
+     targetColor:safeColor(q.targetColor,tKind==="npc"?"#8FA3B8":"#B07A5B"),
+     targetText:String(q.targetText||"").trim().slice(0,600),
+     userText:String(q.userText||"").trim().slice(0,600),slots:slots,
      dueAt:due,createdAt:Number(q.createdAt)||Date.now()});
    }else{
     var cnt=Math.max(1,Math.min(3,parseInt(q.count,10)||1));
@@ -1849,12 +1999,12 @@ function navbar(opts){
 function renderView(){
  var v=navStack[navStack.length-1];if(!v)return;
  if(v.id!=="chat")chatUi=null;
- $("#screen").classList.toggle("msg-bw",["messages","chat","chatSettings","msgManage","noteRoster","stickers","savedMoments","meEdit","momentDetail","momentCompose"].indexOf(v.id)>-1);
+ $("#screen").classList.toggle("msg-bw",["messages","chat","chatSettings","memorySettings","msgManage","noteRoster","stickers","savedMoments","meEdit","momentDetail","momentCompose"].indexOf(v.id)>-1);
  $("#screen").classList.toggle("moment-detail",v.id==="momentDetail");
  applyMsgAppearance();
  $("#composerHost").innerHTML="";
  var page=$("#page");page.scrollTop=0;page.style.display="";page.style.flexDirection="";page.style.overflow="";page.style.position="";
- ({messages:viewMessages,chat:viewChat,chatSettings:viewChatSettings,msgManage:viewMsgManage,noteRoster:viewNoteRoster,stickers:viewStickers,savedMoments:viewSavedMoments,meEdit:viewMeEdit,momentDetail:viewMomentDetail,momentCompose:viewMomentCompose,contacts:viewContacts,charEdit:viewCharEdit,settings:viewSettings,apiSettings:viewApiSettings,userSettings:viewUserSettings,userEdit:viewUserEdit,notes:viewNotes,noteEdit:viewNoteEdit,photos:viewPhotos,clock:viewClock,calendar:viewCalendar}[v.id]||viewMessages)(v.arg);
+ ({messages:viewMessages,chat:viewChat,chatSettings:viewChatSettings,memorySettings:viewMemorySettings,msgManage:viewMsgManage,noteRoster:viewNoteRoster,stickers:viewStickers,savedMoments:viewSavedMoments,meEdit:viewMeEdit,momentDetail:viewMomentDetail,momentCompose:viewMomentCompose,contacts:viewContacts,charEdit:viewCharEdit,settings:viewSettings,apiSettings:viewApiSettings,userSettings:viewUserSettings,userEdit:viewUserEdit,notes:viewNotes,noteEdit:viewNoteEdit,photos:viewPhotos,clock:viewClock,calendar:viewCalendar}[v.id]||viewMessages)(v.arg);
 }
 
 /* ===== Sticky note (便利貼, IG-style) =====
@@ -1909,7 +2059,7 @@ function processStickyQueue(){
  });
 }
 document.addEventListener("visibilitychange",function(){
- if(!document.hidden){processStickyQueue();processMomentQueue()}
+ if(!document.hidden){processStickyQueue();processMomentQueue();checkAllAutoMemory()}
 });
 function queueStickyReplies(note){
  var chars=stickyEnabledChars().slice();
@@ -1997,9 +2147,17 @@ function stickyStripHtml(){
    replyToId/replyToName so it renders with a 回覆<name>： prefix in
    the detail card and the feed. Own comments carry authorId, so they
    show the persona's current nickname/avatar, can be liked, and ride
-   the full backup like character comments -- but they never queue a
-   character reply, so they cost no token. The armed reply and unsent
-   drafts are session-only UI state, never saved. */
+   the full backup like character comments. A plain own comment costs
+   no token, but replying to a character's or NPC's comment queues ONE
+   generation (kind replyGenerate, first landing 20-60s later): the
+   person replied to answers the user with a reply prefix, and the
+   same call brings 1-3 extra comments (2-4 total; public posts mix
+   NPCs and characters, friends posts only characters), each landing
+   staggered as a preset queue item. Replying to an own comment, a
+   private post, or having no API configured queues nothing (quiet,
+   never faked). Deleting/hiding the moment cancels the schedule like
+   every other queued comment. The armed reply and unsent drafts are
+   session-only UI state, never saved. */
 var momentTimers={}; /* queue item id -> timeout */
 var momentProcessing=false;
 var momentDetailReply=null; /* {momentId,commentId,name} armed reply, or null */
@@ -2085,7 +2243,7 @@ async function generateMomentComment(item){
  if(!moment)return true;
  if(!apiReady())return false;
  var me=activeUser();
- var memoryInfo=(c.memory||"").trim()?"角色記憶冊（你長期記得的事，請自然運用，不要逐條複述、不要提及「記憶冊」）：\n"+c.memory.trim():"";
+ var memoryInfo=memoryPromptInfo(c);
  var prior=(moment.comments||[]).map(function(cm){return cm.name+"："+(cm.replyToName?"回覆"+cm.replyToName+"：":"")+cm.text}).join("\n");
  var authorName=isOwnMoment(moment)?(me.name||"我"):displayName(momentAuthor(moment));
  var situation=isOwnMoment(moment)
@@ -2136,9 +2294,164 @@ async function generateNpcComments(moment,count){
   return{name:cleanNpcName(cm&&cm.name),text:cleanGenText(cm&&cm.text,200,null)};
  }).filter(function(cm){return cm.text});
 }
+/* Replying to a character / NPC comment: queue one generation job.
+   Total output is capped at 2-4 comments including the direct reply,
+   so one user reply never explodes into a comment flood or many API
+   calls. Friends posts only ever bring characters; public posts mix
+   NPCs and characters (with 2+ extras and a character available, at
+   least one of each is guaranteed). */
+function queueMomentReply(moment,userComment,targetComment){
+ if(!moment||!userComment||!targetComment)return 0;
+ if(momentAudience(moment)==="private")return 0;
+ if(targetComment.authorKind==="user"||targetComment.authorId)return 0;
+ var targetKind=targetComment.charId?"char":
+  ((targetComment.authorKind==="npc"||targetComment.npcName)?"npc":"");
+ if(!targetKind)return 0;
+ if(targetKind==="char"&&!charById(targetComment.charId))return 0;
+ if(!apiReady())return 0; /* no API: stay quiet, never fake a reply */
+ var total=randInt(2,4);
+ var pool=shuffled(data.characters.filter(function(c){return c.id!==targetComment.charId}));
+ var slots=[];
+ while(slots.length<total-1){
+  if(momentAudience(moment)==="public"){
+   if(pool.length&&Math.random()<0.5)slots.push({type:"char",charId:pool.shift().id});
+   else slots.push({type:"npc",charId:""});
+  }else{
+   if(!pool.length)break; /* friends: no other character, reply only */
+   slots.push({type:"char",charId:pool.shift().id});
+  }
+ }
+ if(momentAudience(moment)==="public"&&slots.length>1&&data.characters.length){
+  var hasChar=slots.some(function(x){return x.type==="char"});
+  var hasNpc=slots.some(function(x){return x.type==="npc"});
+  if(!hasChar&&pool.length)slots[0]={type:"char",charId:pool.shift().id};
+  else if(!hasNpc)slots[slots.length-1]={type:"npc",charId:""};
+ }
+ data.momentCommentQueue.push({id:uid(),kind:"replyGenerate",momentId:moment.id,charId:"",
+  userCommentId:userComment.id,targetCommentId:targetComment.id,
+  targetKind:targetKind,targetCharId:targetKind==="char"?targetComment.charId:"",
+  targetNpcName:targetKind==="npc"?(targetComment.npcName||targetComment.name||"路人"):"",
+  targetName:displayName(momentCommentAuthor(targetComment)),
+  targetColor:targetComment.color||(targetKind==="npc"?"#8FA3B8":"#B07A5B"),
+  targetText:String(targetComment.text||"").slice(0,600),
+  userText:String(userComment.text||"").slice(0,600),slots:slots,
+  dueAt:Math.round(Date.now()+20000+Math.random()*40000),createdAt:Date.now()});
+ scheduleMomentTimers();
+ return 1+slots.length;
+}
+async function generateMomentReply(item){
+ var moment=(data.moments||[]).find(function(m){return m.id===item.momentId});
+ if(!moment||(moment.hidden&&!moment.saved))return true;
+ if(momentAudience(moment)==="private")return true;
+ if(!apiReady())return false;
+ var me=activeUser();
+ var targetChar=item.targetKind==="char"?charById(item.targetCharId):null;
+ if(item.targetKind==="char"&&!targetChar)return true;
+ var targetName=targetChar?displayName(targetChar):(item.targetNpcName||item.targetName||"路人");
+ var slots=(Array.isArray(item.slots)?item.slots:[]).filter(function(sl){
+  return sl&&(sl.type==="npc"||(sl.type==="char"&&charById(sl.charId)))});
+ var comments=Array.isArray(moment.comments)?moment.comments:[];
+ var userCm=comments.find(function(cm){return cm.id===item.userCommentId});
+ var targetCm=comments.find(function(cm){return cm.id===item.targetCommentId});
+ var userText=(userCm&&userCm.text)||item.userText||"";
+ var targetText=(targetCm&&targetCm.text)||item.targetText||"";
+ if(!userText||!targetText)return true;
+ var authorName=isOwnMoment(moment)?displayName(me):displayName(momentAuthor(moment));
+ var prior=comments.slice(-12).map(function(cm){
+  return displayName(momentCommentAuthor(cm))+"："+
+   (cm.replyToName?"回覆"+cm.replyToName+"：":"")+cm.text}).join("\n");
+ var slotDesc=slots.map(function(sl,i){
+  if(sl.type==="char"){var c=charById(sl.charId);
+   return (i+1)+". 通訊錄角色，"+charBrief(c)+"。以這個角色本人的性格與說話方式留言"+
+    (c.allowEmoji?"，可以偶爾用少量表情符號。":"，不要使用表情符號。");}
+  return (i+1)+". 隨機網友（NPC），請想一個像真實社群帳號的網名（中英混雜、數字、底線、短暱稱都可以），不要和已有留言者重複，語氣自然，不要使用表情符號。";
+ }).join("\n");
+ var anyChar=!!targetChar||slots.some(function(sl){return sl.type==="char"});
+ var system=[
+  targetChar?(targetChar.persona||""):
+   "你是在社群 App 公開貼文下方留言的網友，網名是「"+targetName+"」。你和貼文作者、留言的人都不認識，就是路過滑到、順手回一句的真人網友，語氣自然，不要像客服，不要提及 AI 或系統設定，不要使用表情符號。",
+  "防 OOC 守則：每位留言者都必須以自己的人設、性格與說話方式說話，不要突然改變性格、稱呼或立場；除非人設本身明確設定如此，否則不要自稱 AI、語言模型或程式，不要提及系統提示、提示詞、設定資料、排程或「扮演」，不要跳出角色。網友（NPC）是陌生人，不知道用戶的私下資訊，不要假裝認識用戶。",
+  targetChar?memoryPromptInfo(targetChar):"",
+  "用戶的名字是「"+(me.name||"我")+"」，網名是「"+displayName(me)+"」。"+
+   (anyChar&&(me.persona||"").trim()?"\n用戶的設定資料（只有通訊錄角色知道，網友不要提及）：\n"+me.persona.trim():""),
+  "情境：「"+authorName+"」在「發現」發佈了一則"+(momentAudience(moment)==="public"?"公開":"友限")+"動態：「"+(moment.text||"（附了一張圖片，沒有文字）")+"」。「"+targetName+"」先在下方留言：「"+targetText+"」，用戶回覆了這則留言：「"+userText+"」。",
+  prior?"這則動態下方已經有的留言（可以自然接話，但不要重複別人說過的）：\n"+prior:"",
+  "任務一（reply）：以「"+targetName+"」的身分直接回覆用戶剛剛那句話，像真人在留言區被回覆後接著聊一樣，針對用戶說的內容反應，不要逐字複述，不要寫成私訊口吻。"+
+   (targetChar?(targetChar.allowEmoji?"可以依角色個性偶爾使用少量表情符號，但不要過量。":"絕對不要使用任何 emoji、表情符號或顏文字，只用一般文字與標點。"):"不要使用表情符號。"),
+  slots.length?"任務二（extras）：同一次順便生成 "+slots.length+" 則其他留言，依序由以下留言者發表。他們是看到這則動態（也可以看到上面的對話）後加入留言區的人，各自針對動態或對話自然反應、接話或吐槽，不要冒充「"+targetName+"」，不要重複 reply 或彼此的內容，也不要寫成直接回覆用戶的口吻：\n"+slotDesc:"",
+  "請以繁體中文回覆（除非動態內容是其他語言）。每則留言簡短自然，通常 1 到 2 句，不要太長；不要加自己的名字前綴，不要用引號把整則留言包起來，不要條列。"+
+   "只輸出 JSON，不要其他文字，格式：{\"reply\":\""+targetName+"的回覆\",\"extras\":[{\"name\":\"NPC 網名（角色填空字串）\",\"text\":\"留言\"}]}，extras 共 "+slots.length+" 則、順序與上面一致。"
+ ].filter(Boolean).join("\n\n");
+ var full=await callChat([{role:"system",content:system},
+  {role:"user",content:"（用戶回覆了「"+targetName+"」的留言）"+userText}],
+  function(){},new AbortController().signal,"main",{maxTokens:900});
+ var replyText="",extras=[];
+ try{
+  var parsed=parseAiJson(full);
+  replyText=cleanGenText(parsed&&parsed.reply,300,targetChar);
+  var list=Array.isArray(parsed&&parsed.extras)?parsed.extras:[];
+  extras=slots.map(function(sl,i){
+   var raw=list[i]||{};
+   var c=sl.type==="char"?charById(sl.charId):null;
+   return{slot:sl,name:sl.type==="npc"?cleanNpcName(raw.name):"",
+    text:cleanGenText(raw.text,200,c)};
+  }).filter(function(x){return x.text});
+ }catch(e){
+  /* Non-JSON answer: keep it as the direct reply rather than losing it. */
+  replyText=cleanGenText(full,300,targetChar);
+ }
+ if(!replyText)return false;
+ var still=(data.moments||[]).find(function(m){return m.id===item.momentId});
+ if(!still||(still.hidden&&!still.saved))return true;
+ if(targetChar&&charById(targetChar.id)!==targetChar)return true;
+ if(!Array.isArray(still.comments))still.comments=[];
+ still.comments.push({id:uid(),
+  charId:targetChar?targetChar.id:"",authorId:"",
+  authorKind:targetChar?"char":"npc",
+  npcName:targetChar?"":targetName,
+  name:targetName,color:targetChar?targetChar.color:(item.targetColor||"#8FA3B8"),
+  text:replyText,replyToId:item.userCommentId||"",
+  replyToName:(userCm&&userCm.name)||displayName(me),
+  ts:Date.now(),liked:false,likes:0});
+ /* Extras land staggered after the direct reply, like every other
+    queued comment; their text is already generated, so landing them
+    costs no further API call. */
+ var usedNames={};
+ still.comments.forEach(function(cm){usedNames[displayName(momentCommentAuthor(cm))]=true});
+ var due=Date.now();
+ extras.forEach(function(x){
+  due+=20000+Math.random()*70000;
+  if(x.slot.type==="char"){
+   var c=charById(x.slot.charId);if(!c)return;
+   data.momentCommentQueue.push({id:uid(),kind:"preset",momentId:item.momentId,
+    charId:c.id,authorKind:"char",npcName:"",name:displayName(c),color:c.color,
+    text:x.text,replyToId:"",replyToName:"",dueAt:Math.round(due),createdAt:Date.now()});
+  }else{
+   var nm=x.name||"路人";
+   while(usedNames[nm])nm=nm+randInt(2,99);
+   usedNames[nm]=true;
+   data.momentCommentQueue.push({id:uid(),kind:"preset",momentId:item.momentId,
+    charId:"",authorKind:"npc",npcName:nm,name:nm,color:"#8FA3B8",
+    text:x.text,replyToId:"",replyToName:"",dueAt:Math.round(due),createdAt:Date.now()});
+  }
+ });
+ save();scheduleMomentTimers();refreshMomentsView();
+ return true;
+}
 async function runMomentQueueItem(item){
  var moment=(data.moments||[]).find(function(m){return m.id===item.momentId});
- if(!moment||moment.hidden)return true;
+ if(!moment||(moment.hidden&&!moment.saved))return true;
+ if(item.kind==="replyGenerate")return generateMomentReply(item);
+ if(item.kind==="preset"){
+  if(item.charId&&!charById(item.charId))return true;
+  if(!Array.isArray(moment.comments))moment.comments=[];
+  moment.comments.push({id:uid(),charId:item.charId||"",authorId:"",
+   authorKind:item.charId?"char":"npc",npcName:item.charId?"":(item.npcName||item.name||"路人"),
+   name:item.name||item.npcName||"路人",color:item.color||"#8FA3B8",text:item.text,
+   replyToId:item.replyToId||"",replyToName:item.replyToName||"",
+   ts:Date.now(),liked:false,likes:0});
+  save();refreshMomentsView();return true;
+ }
  if(item.kind==="npc"){
   if(!Array.isArray(moment.comments))moment.comments=[];
   moment.comments.push({id:uid(),charId:"",authorId:"",authorKind:"npc",npcName:item.npcName||"路人",
@@ -2149,7 +2462,7 @@ async function runMomentQueueItem(item){
   var comments=await generateNpcComments(moment,item.count||1);
   if(!comments||!comments.length)return false;
   var still=(data.moments||[]).find(function(m){return m.id===item.momentId});
-  if(!still||still.hidden)return true;
+  if(!still||(still.hidden&&!still.saved))return true;
   var now=Date.now();
   comments.forEach(function(cm,i){
    var due=(item.dueAts&&item.dueAts[i])||(now+20000*(i+1));
@@ -2241,7 +2554,14 @@ function cancelMomentCommentsForMoment(momentId){
 }
 function cancelMomentCommentsFor(charId){
  var before=(data.momentCommentQueue||[]).length;
- data.momentCommentQueue=(data.momentCommentQueue||[]).filter(function(x){return x.charId!==charId});
+ data.momentCommentQueue=(data.momentCommentQueue||[]).filter(function(x){
+  if(x.charId===charId||x.targetCharId===charId)return false;
+  /* A reply job whose extra slot was this character keeps going with
+     the remaining extras instead of losing the direct reply. */
+  if(x.kind==="replyGenerate"&&Array.isArray(x.slots))
+   x.slots=x.slots.filter(function(sl){return sl.charId!==charId});
+  return true;
+ });
  if(data.momentCommentQueue.length!==before)scheduleMomentTimers();
  return before-data.momentCommentQueue.length;
 }
@@ -2254,9 +2574,14 @@ function cancelMomentCommentsFor(charId){
    4 batch posts remain visible or the batch is over ~12 hours old,
    so entering Discover does not spend tokens every time. Latest gets
    up to ~2 character posts a day (friends or public), also one call,
-   cached by local date. Without an API nothing is faked: the feed
-   shows an honest notice instead. Generated posts/comments/cache all
-   live in data, so localStorage and the full backup carry them. */
+   cached by local date. Auto generation (opening Discover / switching
+   to the tab) also has a 15-minute cooldown per tab, persisted in
+   momentFeed.trendingAutoAt / latestAutoAt: inside the cooldown the
+   cached feed is shown as-is and nothing regenerates, even if the
+   cache looks stale; only the manual 再試一次 after a failure bypasses
+   it. Without an API nothing is faked: the feed shows an honest
+   notice instead. Generated posts/comments/cache all live in data,
+   so localStorage and the full backup carry them. */
 function localDayKey(ts){var d=new Date(ts||Date.now()),p=function(n){return(n<10?"0":"")+n};
  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
 function trendingBatchPosts(){
@@ -2274,7 +2599,7 @@ function latestNeedsGeneration(){
 function charBrief(c){
  return "名字「"+c.name+"」"+(displayName(c)!==c.name?"（網名「"+displayName(c)+"」）":"")+
   "，人設："+String(c.persona||"").slice(0,420)+
-  ((c.memory||"").trim()?"；長期記憶摘要："+String(c.memory).trim().slice(0,220):"");
+  (memoryBookText(c)?"；長期記憶摘要："+memoryBookText(c).slice(0,220):"");
 }
 async function generateTrendingBatch(){
  var dataRef=data;
@@ -2326,7 +2651,7 @@ async function generateTrendingBatch(){
   return m.liked||(m.comments||[]).some(function(cm){return cm.authorKind==="user"||cm.authorId});
  });
  data.moments=data.moments.concat(made);
- if(!data.momentFeed)data.momentFeed={trendingAt:0,latestCharAt:0,latestCharDay:""};
+ if(!data.momentFeed)data.momentFeed={trendingAt:0,latestCharAt:0,latestCharDay:"",trendingAutoAt:0,latestAutoAt:0};
  data.momentFeed.trendingAt=now;
  save();
  return made.length;
@@ -2335,7 +2660,7 @@ async function generateLatestCharPosts(){
  var dataRef=data;
  var chars=data.characters.slice();
  if(!chars.length){
-  if(!data.momentFeed)data.momentFeed={trendingAt:0,latestCharAt:0,latestCharDay:""};
+  if(!data.momentFeed)data.momentFeed={trendingAt:0,latestCharAt:0,latestCharDay:"",trendingAutoAt:0,latestAutoAt:0};
   data.momentFeed.latestCharDay=localDayKey();save();return 0;
  }
  var count=2; /* about 2 a day, even with a single character */
@@ -2369,7 +2694,7 @@ async function generateLatestCharPosts(){
  if(!made.length)throw new Error("latest batch empty");
  if(data!==dataRef)throw new Error("data replaced");
  data.moments=(data.moments||[]).concat(made);
- if(!data.momentFeed)data.momentFeed={trendingAt:0,latestCharAt:0,latestCharDay:""};
+ if(!data.momentFeed)data.momentFeed={trendingAt:0,latestCharAt:0,latestCharDay:"",trendingAutoAt:0,latestAutoAt:0};
  data.momentFeed.latestCharAt=now;
  data.momentFeed.latestCharDay=localDayKey(now);
  save();
@@ -2379,7 +2704,18 @@ async function generateLatestCharPosts(){
 }
 /* Lazy generation: only the tab being looked at spends tokens, only
    when its cache is stale, and a failure waits for the retry button
-   instead of re-calling on every render. */
+   instead of re-calling on every render. Auto generation is also
+   cooled down for 15 minutes per tab from the last attempt (recorded
+   and persisted before the call, so closing/reopening Discover inside
+   the window reuses the cache instead of regenerating); the manual
+   retry button (force) is the one deliberate bypass. */
+var MOMENT_FEED_COOLDOWN_MS=15*60*1000;
+function momentFeedCooldownLeft(tab){
+ var feed=data.momentFeed||{};
+ var at=Number(tab==="trending"?feed.trendingAutoAt:feed.latestAutoAt)||0;
+ var elapsed=Date.now()-at;
+ return (at&&elapsed>=0&&elapsed<MOMENT_FEED_COOLDOWN_MS)?MOMENT_FEED_COOLDOWN_MS-elapsed:0;
+}
 function maybeGenerateMomentFeed(force){
  var tab=momentTab==="hot"?"trending":momentTab==="new"?"latest":null;
  if(!tab)return;
@@ -2388,6 +2724,10 @@ function maybeGenerateMomentFeed(force){
  var needed=tab==="trending"?trendingNeedsGeneration():latestNeedsGeneration();
  if(!needed&&!force)return;
  if(!apiReady())return;
+ if(!force&&momentFeedCooldownLeft(tab)>0)return;
+ if(!data.momentFeed)data.momentFeed={trendingAt:0,latestCharAt:0,latestCharDay:"",trendingAutoAt:0,latestAutoAt:0};
+ data.momentFeed[tab==="trending"?"trendingAutoAt":"latestAutoAt"]=Date.now();
+ save();
  momentFeedStatus[tab]="loading";
  refreshMomentsView();
  var job=tab==="trending"?generateTrendingBatch():generateLatestCharPosts();
@@ -2447,7 +2787,8 @@ function openMomentDetail(id,focusInput){
    The paper-plane send icon sits inside the input's right edge,
    faint and disabled while empty, full ink once there is text;
    Enter also sends.
-   Own comments never queue a character reply: no token spent. */
+   A plain own comment queues nothing; replying to a character / NPC
+   comment queues the reply generation (see queueMomentReply). */
 function viewMomentDetail(arg){
  var id=typeof arg==="string"?arg:(arg&&arg.id);
  var wantFocus=!!(arg&&arg.focus);
@@ -2528,8 +2869,12 @@ function viewMomentDetail(arg){
   var cm={id:uid(),charId:"",authorId:me.id,authorKind:"user",npcName:"",name:displayName(me),color:me.color,
    text:t.slice(0,600),replyToId:r?r.commentId:"",replyToName:r?r.name:"",
    ts:Date.now(),liked:false,likes:0};
+  var targetCm=r?(still.comments||[]).find(function(x){return x.id===r.commentId}):null;
   still.comments.push(cm);
-  /* Own comments never queue a character reply: no token spent. */
+  /* Replying to a character / NPC comment: they answer back and the
+     same generation brings other comments. Plain comments, replies to
+     own comments, private posts and no-API queue nothing. */
+  if(targetCm)queueMomentReply(still,cm,targetCm);
   delete momentCommentDrafts[m.id];
   momentDetailReply=null;
   save();renderView();
@@ -3169,12 +3514,23 @@ function renderBubbleText(s){
   while(merged.length>6){var lastSeg=merged.pop();merged[merged.length-1]+="\n"+lastSeg}
   return merged.filter(Boolean);
  }
- /* How long the typing bubble stays up before a segment lands: the first
-    segment only tops up the wait already spent generating; later ones
-    scale with length, like someone typing the next message. */
+ /* How long the typing bubble stays up before a segment lands, paced
+    like a person typing on a phone: about 1.2s to start the next
+    message plus ~0.12s per character, capped at ~4.5s, with a little
+    random variation so it never feels metronomic. The first segment
+    gets extra thinking time on top of its typing time; the time
+    already spent generating counts toward that total, so a fast API
+    still pauses like someone reading and thinking, while a slow API
+    only adds a short finishing beat before the first bubble lands. */
  function segmentTypingDelay(seg,isFirst,genElapsed){
-  if(isFirst)return Math.max(220,Math.min(700,760-genElapsed));
-  return Math.max(620,Math.min(1500,480+seg.length*38));
+  var chars=Array.from(String(seg==null?"":seg).replace(/\s/g,"")).length;
+  var jitter=0.88+Math.random()*0.24; /* ±12% */
+  if(isFirst){
+   var thinkTarget=Math.min(5400,(2100+chars*120)*jitter);
+   return Math.round(Math.max(650,Math.min(4200,thinkTarget-(genElapsed||0))));
+  }
+  var typing=Math.min(4500,(1200+chars*120)*jitter);
+  return Math.round(Math.max(1050,typing));
  }
  var activePlayback=null; /* {charId,flush,flushNow} while segments are being sent */
  document.addEventListener("visibilitychange",function(){
@@ -3229,7 +3585,7 @@ function cancelAutoReply(id,notifyUser){
  clearAutoTimer(id);delete autoPendingAfterGen[id];
  autoQueue=autoQueue.filter(function(x){return x!==id});
  refreshChatUi(id,true);refreshThreadList();
- if(notifyUser&&had)toast("已取消這次自動回覆");
+ if(notifyUser&&had){toast("已取消這次自動回覆");maybeAutoOrganizeMemory(charById(id))}
  return had;
 }
 function cancelAllAutoReplies(){
@@ -3255,7 +3611,7 @@ function scheduleAutoReply(c,deadlineOverride){
 function fireAutoReply(id){
  clearAutoTimer(id);
  var c=charById(id);
- if(!c||!c.autoReply){refreshChatUi(id,true);refreshThreadList();return}
+ if(!c||!c.autoReply){refreshChatUi(id,true);refreshThreadList();if(c)maybeAutoOrganizeMemory(c);return}
  if(sending){
   if(autoQueue.indexOf(id)===-1)autoQueue.push(id);
   refreshChatUi(id,true);refreshThreadList();return;
@@ -3268,6 +3624,24 @@ function processAutoQueue(){
   if(c&&c.autoReply){generateReplyFor(id);break}
  }
 }
+/* 上下文深度 is counted in message bubbles (則), not rounds: keep the
+   most recent N user/assistant bubbles exactly as stored -- each split
+   segment is its own bubble and counts as one -- then merge consecutive
+   same-role bubbles only for the provider request, so roles alternate.
+   A trailing sticky-note pseudo-message counts as the newest bubble.
+   Stored chat data is left untouched. (整理記憶 is separate: it starts
+   at the first unsummarized message, see unsummarizedMessages.) */
+function recentChatBubbles(messages,maxBubbles){
+ var kept=(messages||[]).filter(function(m){
+  return m&&(m.role==="user"||m.role==="assistant")}).slice(-safeContextDepth(maxBubbles));
+ var merged=[];
+ kept.forEach(function(m){
+  var last=merged[merged.length-1];
+  if(last&&last.role===m.role)last.content+="\n"+m.content;
+  else merged.push({role:m.role,content:m.content});
+ });
+ return merged;
+}
 /* One generation, identical whether triggered by ✦ or by the auto-reply
    countdown: persona, user persona, memory book, emoji rule, time sense
    and the anti-OOC guard all come from the character's settings. */
@@ -3279,6 +3653,7 @@ async function generateReplyFor(charId,opts){
   notifyChat(c.id,noteReply?"還沒設定好 API，所以這則便利貼回覆沒有發出。請先到「設定 > API 設定」填入 API 地址、密鑰與模型名稱，測試連線成功後，之後發佈的便利貼就能被回覆。":"還沒設定好 API，所以 AI 現在不能回覆。請先到「設定 > API 設定」填入 API 地址、密鑰與模型名稱，測試連線成功後再回來點 ✦ 圖標。你傳的訊息會保留在對話裡。",true);
   refreshChatUi(c.id,true);refreshThreadList();
   delete autoPendingAfterGen[c.id];processAutoQueue();processStickyQueue();processMomentQueue();
+  maybeAutoOrganizeMemory(c);
   return false;
  }
  delete pendingChatNotices[c.id];
@@ -3286,17 +3661,14 @@ async function generateReplyFor(charId,opts){
  sending=true;sendingCharId=c.id;streamShownText="";
  var genStartedAt=Date.now(),splitSend=c.splitSend!==false;
  refreshChatUi(c.id);refreshThreadList();
- var rawHistory=(data.chats[c.id]||[]).filter(function(m){return m.role==="user"||m.role==="assistant"}).slice(-30)
+ var rawHistory=(data.chats[c.id]||[]).filter(function(m){return m.role==="user"||m.role==="assistant"})
   .map(function(m){return{role:m.role,content:(m.noteReply&&m.noteReply.text?"（回覆用戶的便利貼「"+m.noteReply.text+"」）\n":"")+m.content}});
  if(noteReply)rawHistory.push({role:"user",content:"（我的便利貼）"+noteReply.text});
- /* Merge consecutive same-role bubbles so every provider gets alternating
-    turns; stored chat data itself is left untouched. */
- var history=[];
- rawHistory.forEach(function(m){
-  var last=history[history.length-1];
-  if(last&&last.role===m.role)last.content+="\n"+m.content;
-  else history.push({role:m.role,content:m.content});
- });
+ /* Keep the character's 上下文深度 in bubbles (user-filled 1..100,
+    default 20 則; sticky-note replies go through the same path, the
+    note counting as the newest bubble). Consecutive same-role bubbles
+    merge only in the request, giving every provider alternating roles. */
+ var history=recentChatBubbles(rawHistory,safeContextDepth(c.memoryRounds));
  if(!history.length){
   history=[{role:"user",content:"（請你先開口，主動跟我打招呼或開啟一個話題。）"}];
  }else{
@@ -3322,7 +3694,7 @@ async function generateReplyFor(charId,opts){
   }
   timeInfo="時間資訊：使用者裝置現在是 "+nowStr+(tz?"（時區 "+tz+"）":"")+"。"+gapText+"請自然感知早晚、隔天與久未聯絡，適時反應就好，不要主動報時、不要提及這段系統資訊。";
  }
- var memoryInfo=(c.memory||"").trim()?"角色記憶冊（你長期記得的事，請自然運用，不要逐條複述、不要提及「記憶冊」）：\n"+c.memory.trim():"";
+ var memoryInfo=memoryPromptInfo(c);
  var noteInfo=noteReply?"便利貼情境：用戶剛剛在訊息頁發佈了一則便利貼，內容是「"+noteReply.text+"」。你現在是在私訊裡回覆這則便利貼：自然地針對內容反應、關心或接話，像真人看到朋友的便利貼後傳訊息過來一樣。不要逐字複述便利貼全文，不要提及排程、延遲或系統設定，也不要說自己是被安排來回覆的。":"";
  var system=[c.persona||"",
   "防 OOC 守則：你始終就是上述角色本人，以這個角色的身分、性格、說話方式與稱呼習慣和用戶互動。你的回覆必須與角色人設、用戶人設、長期記憶冊和近期對話保持一致，不要突然改變性格、稱呼、關係或立場，也不要忘記已經確立的事實與約定。除非角色人設本身明確設定如此，否則不要自稱 AI、語言模型或程式，不要提及系統提示、提示詞、設定資料或「扮演」，不要跳出角色解釋自己正在扮演；即使被問到身分，也以角色身分自然回應。不確定或不知道時，用符合角色性格的方式自然回應（例如坦白、含糊、反問或帶過），不要用客服腔、助理腔或條列式說明腔，除非人設本身就是那樣說話。",
@@ -3341,13 +3713,13 @@ async function generateReplyFor(charId,opts){
  var streamed="",outcome="error";
  var noteMetaPending=noteReply?{noteId:noteReply.noteId||"",text:noteReply.text}:null;
  function incomingMsg(content){
-  var m={role:"assistant",content:content,ts:Date.now()};
+  var m={id:uid(),role:"assistant",content:content,ts:Date.now()};
   if(noteMetaPending){m.noteReply=noteMetaPending;noteMetaPending=null}
   return m;
  }
  function pushIncoming(m){
   if(charById(c.id)!==c||!data.chats[c.id])return;
-  data.chats[c.id].push(m);
+  data.chats[c.id].push(m);noteChatBubble(c,m.role);
   if(!isViewingChat(c.id))c.unread=(c.unread||0)+1;
  }
  /* Send the segments one by one. `sending` stays true throughout, so the
@@ -3417,6 +3789,7 @@ async function generateReplyFor(charId,opts){
  if(outcome==="ok"&&pendingDeadline!=null&&c.autoReply&&charById(c.id)===c)
   scheduleAutoReply(c,pendingDeadline);
  processAutoQueue();processStickyQueue();processMomentQueue();
+ processAutoMemoryCheckQueue();maybeAutoOrganizeMemory(c);
  return outcome==="ok";
 }
 
@@ -3665,9 +4038,10 @@ if(chatDrafts[c.id]){input.value=chatDrafts[c.id];input.style.height=Math.min(in
   }
   input.value="";chatDrafts[c.id]="";input.style.height="auto";
   if(!data.chats[c.id])data.chats[c.id]=[];
-  data.chats[c.id].push({role:"user",content:text,ts:Date.now()});save();
+  data.chats[c.id].push({id:uid(),role:"user",content:text,ts:Date.now()});noteChatBubble(c,"user");save();
   paintChat();syncSend();renderHome();
   if(c.autoReply)scheduleAutoReply(c);
+  maybeAutoOrganizeMemory(c);
  }
  function doAiReply(){
   if(sending)return;
@@ -3683,10 +4057,234 @@ if(chatDrafts[c.id]){input.value=chatDrafts[c.id];input.style.height=Math.min(in
   sync:syncSend,notice:showChatNotice,clearNotice:clearChatNotice};
  syncSend();
  markChatSeen(c.id);
+ maybeAutoOrganizeMemory(c);
 }
 
-/* ===== Per-character chat settings (dots button): memory book, emoji, time ===== */
+/* ===== Per-character chat settings (dots button) + 記憶 folder =====
+   Chat settings keeps a single 記憶 folder row (grey 記憶 label above
+   it, like 便利貼 in message management); everything memory-related
+   lives in the memory subpage: 上下文深度 (user-filled 1..100 bubbles
+   per character, default 20 則, applied to chat and sticky-note replies)
+   and the 自動總結 toggle (per character, default off; switching it on
+   reveals 照條數 / 照輪 / 照天 plus the 總結頻率 field). Replies read both memory
+   zones. Both manual and auto summaries start at the first
+   unsummarized message: c.memorySummarizedUpToId records the last
+   summarized message (by stable message id) and only the segment
+   after it, plus the long-term zone, is sent -- already-summarized
+   chat is never re-sent. The cursor moves only on success. One run
+   covers at most 300 bubbles; any remainder stays unsummarized for
+   the next run. Auto-summary counts bubbles and rounds since the last
+   successful summary (manual organize resets too): bubbles mode fires
+   at the user-filled count (default 40 則), rounds mode at the
+   user-filled rounds (default 20 輪, one user turn + reply = one
+   round), daily mode on the first open/chat after the day rolls over
+   while unsummarized bubbles remain. It organizes in the background
+   through the same core as the manual button (secondary API first when
+   enabled+configured, verbatim fallback toast, then main), never
+   overwrites on failure, and after a failure waits for 10 more bubbles
+   (daily: until the next day) instead of retrying endlessly. It defers
+   while a reply is generating or counting down, so it never
+   interrupts or races the conversation. */
 var organizingMemory=false;
+var organizingMemoryCharId=null;
+var autoMemoryCheckQueue={};
+function contextDepthOf(c){return safeContextDepth(c&&c.memoryRounds)}
+function summaryModeOf(c){return safeSummaryMode(c&&c.memorySummaryMode)}
+function summaryModeLabel(c){var m=summaryModeOf(c);
+ return m==="rounds"?"照輪 "+safeSummaryRounds(c&&c.memorySummaryRounds)+" 輪"
+ :m==="daily"?"照天"
+ :"照條數 "+safeSummaryBubbles(c&&c.memorySummaryBubbles)+" 條"}
+function noteChatBubble(c,role){
+ if(!c||(role!=="user"&&role!=="assistant"))return;
+ c.memoryPendingBubbles=Math.max(0,parseInt(c.memoryPendingBubbles,10)||0)+1;
+ if(!safeDayKey(c.memoryPendingDay))c.memoryPendingDay=localDayKey();
+ if(role==="user")c.memoryRoundOpen=true;
+ else if(c.memoryRoundOpen){
+  c.memoryPendingRounds=Math.max(0,parseInt(c.memoryPendingRounds,10)||0)+1;
+  c.memoryRoundOpen=false;
+ }
+}
+function isViewingMemory(id){
+ var v=navStack[navStack.length-1];
+ return !!(v&&v.id==="memorySettings"&&v.arg===id);
+}
+function refreshMemoryOrganizeButton(c){
+ if(!isViewingMemory(c.id))return;
+ var btn=$("#memOrganize");if(!btn)return;
+ var busy=organizingMemory&&organizingMemoryCharId===c.id;
+ btn.disabled=busy;btn.textContent=busy?"整理中…":"整理記憶（從對話整理）";
+ var noteEl=$("#memApiNote");if(noteEl)noteEl.textContent="整理記憶會用："+memoryApiLabel();
+}
+function memoryOrganizeErrorText(err,fellBack,memSlot){
+ var errSlot=fellBack?"main":memSlot;
+ return (err&&err.format)?err.format:(err&&err.network)?friendlyError(err.network,0,"",errSlot)
+  :friendlyError(err,err&&err.status,err&&err.body,errSlot);
+}
+/* The unsummarized segment: every user/assistant bubble after the last
+   summarized message. If that message was deleted (cursor id no longer
+   in the chat), fall back to the pending counter -- the unsummarized
+   tail is the last memoryPendingBubbles bubbles. With no cursor at all
+   (never summarized), the whole chat is unsummarized unless a pending
+   counter says only the tail is. */
+function chatBubbles(c){
+ return (data.chats[c.id]||[]).filter(function(m){return m&&(m.role==="user"||m.role==="assistant")});
+}
+function unsummarizedMessages(c){
+ var msgs=chatBubbles(c);
+ var cursor=typeof c.memorySummarizedUpToId==="string"?c.memorySummarizedUpToId:"";
+ var pending=Math.max(0,parseInt(c.memoryPendingBubbles,10)||0);
+ if(cursor){
+  for(var i=0;i<msgs.length;i++)if(msgs[i].id===cursor)return msgs.slice(i+1);
+  return pending>0?msgs.slice(Math.max(0,msgs.length-pending)):[];
+ }
+ if(pending>0&&pending<msgs.length)return msgs.slice(msgs.length-pending);
+ return msgs.slice();
+}
+/* Re-derive the auto-summary counters from the cursor, so they always
+   describe exactly the unsummarized segment (including bubbles that
+   arrived while a summary was running). */
+function syncMemoryPending(c){
+ var seg=unsummarizedMessages(c);
+ c.memoryPendingBubbles=seg.length;
+ var open=false,rounds=0;
+ seg.forEach(function(m){
+  if(m.role==="user")open=true;
+  else if(open){rounds++;open=false}
+ });
+ c.memoryPendingRounds=rounds;
+ var all=chatBubbles(c);
+ c.memoryRoundOpen=all.length>0&&all[all.length-1].role==="user";
+ c.memoryPendingDay=seg.length?localDayKey(seg[0].ts||Date.now()):"";
+}
+/* Shared organize core for the manual button and auto-save: sends only
+   the unsummarized segment (from the first message that has not been
+   summarized yet, at most 300 bubbles per run) plus the existing
+   long-term zone (the hand-written zone is never sent out to be
+   rewritten), targets 800 characters, secondary first with one
+   main-API fallback. Throws (with memoryFellBack/memorySlot attached)
+   without touching either zone or the cursor; callers apply the result
+   to the long-term zone and advance the cursor. */
+async function organizeMemoryCore(c,onFallback){
+ var memSlot=memoryApiSlot();
+ var unsummarized=unsummarizedMessages(c);
+ var convo=unsummarized.slice(0,300);
+ if(!convo.length)throw {format:"沒有新的對話需要整理，之前的都已經總結過了。"};
+ var memApiName=memSlot==="secondary"?"副 API（"+modelFor("secondary")+"）":"主 API（"+modelFor("main")+"）";
+ var me=activeUser();
+ var lines=convo.map(function(m){return (m.role==="user"?(me.name||"我"):c.name)+"："+m.content}).join("\n");
+ var sys="你是記憶整理助手，負責維護角色記憶冊的長期記憶。請把對話中的重要事實、關係、約定、事件與偏好，合併進既有長期記憶：保留既有長期記憶的重點，只做合併、去重與補充。不要逐字抄對話，不要記錄密碼、密鑰等敏感資訊。用簡潔條列書寫，總長度控制在 800 字以內。只輸出更新後的長期記憶全文，不要任何解釋或前後綴。";
+ if(!c.allowEmoji)sys+="不要使用任何 emoji、表情符號或顏文字。";
+ var userMsg="既有長期記憶：\n"+(memoryAutoText(c)||"（目前是空的）")+"\n\n尚未總結的對話：\n"+lines;
+ var fellBack=false;
+ async function attemptOrganize(slot){
+  var out=await callChat([{role:"system",content:sys},{role:"user",content:userMsg}],function(){},null,slot);
+  var text=cleanAiText(out||"",c).trim();
+  if(!text)throw {format:"模型回傳了空內容，長期記憶維持原樣，沒有被覆寫。"};
+  return text;
+ }
+ try{
+  var cleaned;
+  try{
+   cleaned=await attemptOrganize(memSlot);
+  }catch(firstErr){
+   if(memSlot!=="secondary")throw firstErr;
+   /* Secondary failed for any reason (network, key, model, quota,
+      provider error, empty reply): fading toast, retry once on main. */
+   fellBack=true;
+   toast("副api連接失敗，正在使用主api");
+   if(onFallback)onFallback();
+   cleaned=await attemptOrganize("main");
+  }
+  return {cleaned:cleaned,memSlot:memSlot,memApiName:memApiName,fellBack:fellBack,
+   usedName:fellBack?"主 API（"+modelFor("main")+"）":memApiName,
+   summarizedCount:convo.length,lastSummarizedId:convo[convo.length-1].id||"",
+   remainingCount:unsummarized.length-convo.length};
+ }catch(err){
+  if(err&&typeof err==="object"){err.memoryFellBack=fellBack;err.memorySlot=memSlot}
+  throw err;
+ }
+}
+/* Apply a successful organize to the long-term zone only -- the hand-written
+zone is never touched here. Edits to the long-term zone made while it ran
+are kept (appended if the result does not already contain them). Only now
+does the cursor advance to the last message this run summarized, so the
+next summary starts right after it; bubbles added meanwhile (and any
+remainder past the 300 cap) stay unsummarized and the counters re-derive
+from the cursor. A failed run never reaches here, so the cursor and the
+counters stay exactly as they were. */
+function applyOrganizedMemory(c,result,snapshotAuto){
+if(charById(c.id)!==c)return false;
+var cur=c.memoryAuto||"",next=result.cleaned;
+if(cur!==snapshotAuto&&cur.trim()&&next.indexOf(cur.trim())===-1)next=next+"\n"+cur.trim();
+c.memoryAuto=next;
+ if(result.lastSummarizedId)c.memorySummarizedUpToId=result.lastSummarizedId;
+ syncMemoryPending(c);
+ c.memoryAutoRetryAt=0;c.memoryAutoRetryDay="";
+ save();
+ return true;
+}
+function processAutoMemoryCheckQueue(){
+ var ids=Object.keys(autoMemoryCheckQueue);autoMemoryCheckQueue={};
+ ids.forEach(function(id){var c=charById(id);if(c)maybeAutoOrganizeMemory(c)});
+}
+function checkAllAutoMemory(){
+ data.characters.forEach(function(c){maybeAutoOrganizeMemory(c)});
+}
+function maybeAutoOrganizeMemory(c){
+ if(!c||charById(c.id)!==c||c.memoryAutoSave!==true)return;
+ var pending=parseInt(c.memoryPendingBubbles,10)||0;
+ var pendingRounds=parseInt(c.memoryPendingRounds,10)||0;
+ var mode=summaryModeOf(c),due=false;
+ if(mode==="rounds")due=pendingRounds>=safeSummaryRounds(c.memorySummaryRounds);
+ else if(mode==="daily")due=pending>0&&!!safeDayKey(c.memoryPendingDay)&&c.memoryPendingDay<localDayKey();
+ else due=pending>=safeSummaryBubbles(c.memorySummaryBubbles);
+ if(!due)return;
+ if(mode==="daily"){if(c.memoryAutoRetryDay===localDayKey())return}
+ else if((parseInt(c.memoryAutoRetryAt,10)||0)>pending)return;
+ if(organizingMemory||sending||autoTimers[c.id]||autoPendingAfterGen[c.id]!=null||autoQueue.indexOf(c.id)>-1){
+  autoMemoryCheckQueue[c.id]=true;return;
+ }
+ if(!apiReady(memoryApiSlot()))return;
+ if(!unsummarizedMessages(c).length)return;
+ organizingMemory=true;organizingMemoryCharId=c.id;
+ var snapshotAuto=c.memoryAuto||"";
+ refreshMemoryOrganizeButton(c);
+ (async function(){
+  try{
+   var result=await organizeMemoryCore(c,function(){
+    if(isViewingMemory(c.id)){
+     var box=$("#memStatus");
+     if(box){box.className="status-box show info";
+      box.textContent="副 API 錯誤，改用主 API（"+modelFor("main")+"）整理記憶，請稍等…"}
+    }});
+   if(applyOrganizedMemory(c,result,snapshotAuto)){
+    if(isViewingMemory(c.id)){
+     var box2=$("#memStatus");
+     if(box2){box2.className="status-box show ok";
+      box2.textContent="自動整理完成（使用"+result.usedName+(result.fellBack?"；副 API 錯誤，已改用主 API":"")+"），已合併進長期記憶；永久記憶沒有被改。"}
+    }
+    toast(result.fellBack?"副 API 錯誤，已改用主 API 整理完成":"已自動整理「"+c.name+"」的記憶");
+    if(result.remainingCount>0)autoMemoryCheckQueue[c.id]=true;
+   }
+  }catch(err){
+   if(charById(c.id)===c){
+    /* No overwrite, no endless retry: wait for 10 more bubbles. */
+    c.memoryAutoRetryAt=(parseInt(c.memoryPendingBubbles,10)||0)+10;c.memoryAutoRetryDay=localDayKey();save();
+    if(isViewingMemory(c.id)){
+     var box3=$("#memStatus");
+     if(box3){box3.className="status-box show err";
+      box3.textContent="自動整理失敗，記憶冊維持原樣，沒有被覆寫。\n"
+       +(err&&err.memoryFellBack?"副 API 錯誤，改用主 API 也失敗了。\n":"")
+       +memoryOrganizeErrorText(err,err&&err.memoryFellBack,err&&err.memorySlot)}
+    }
+    toast("自動整理記憶失敗，記憶冊維持原樣");
+   }
+  }
+  organizingMemory=false;organizingMemoryCharId=null;
+  refreshMemoryOrganizeButton(c);
+  processAutoMemoryCheckQueue();
+ })();
+}
 function viewChatSettings(charId){
 var c=data.characters.find(function(x){return x.id===charId})||activeChar();
 navbar({back:true,backLabel:"對話",title:"聊天設定"});
@@ -3697,9 +4295,13 @@ $("#page").innerHTML='<div class="pad">'+
 '<div class="group"><div class="field"><label for="charRemark">備註</label>'+
 '<input id="charRemark" maxlength="30" autocomplete="off" value="'+esc(String(c.remark||"").trim())+'" placeholder="'+esc(displayName(c))+'"></div></div>'+
 '<p class="group-note">備註會顯示在訊息列表與對話頂部；沒填就顯示網名</p>'+
+'<p class="group-label">記憶</p><div class="group">'+
+'<button class="cell" id="csMemory"><span class="grow"><span style="display:block">記憶設定</span>'+
+'<span style="display:block;color:var(--sub);font-size:13px;margin-top:1px">上下文深度 '+contextDepthOf(c)+' 則・自動總結'+(c.memoryAutoSave===true?"："+summaryModeLabel(c):"：關閉")+'</span></span>'+
+'<span class="chev">'+icon("i-chev")+"</span></button></div>"+
 '<p class="group-label">回覆偏好（只套用到 '+esc(c.name)+'）</p><div class="group">'+
 '<div class="cell"><span class="grow"><span style="display:block">自動回覆</span>'+
-'<span style="display:block;color:var(--sub);font-size:13px;margin-top:1px">開啟後傳出訊息會自動回覆；可選擇延遲幾秒後回覆</span></span>'+
+'<span style="display:block;color:var(--sub);font-size:13px;margin-top:1px">開啟後傳出訊息角色會自動回覆，不必手動</span></span>'+
 '<label class="switch"><input type="checkbox" id="charAutoToggle" '+(c.autoReply?"checked":"")+' aria-label="自動回覆"><i></i></label></div>'+
 '<div class="cell auto-delay-cell" id="autoDelayCell" style="display:'+(c.autoReply?"flex":"none")+'">'+
 '<span class="grow"><span style="display:block">回覆延遲</span>'+
@@ -3722,16 +4324,6 @@ $("#page").innerHTML='<div class="pad">'+
 '<button class="cell" id="csEditChar"><span class="grow">編輯角色人設</span><span class="chev">'+icon("i-chev")+"</span></button>"+
 '<button class="cell" id="csClearChat"><span class="grow" style="color:var(--red)">清除這段對話</span></button>'+
 "</div>"+
-'<p class="group-label">角色記憶冊</p><div class="group">'+
-'<textarea class="mem-text" id="memoryText" aria-label="角色記憶冊" placeholder="寫下想讓 '+esc(c.name)+' 長期記得的事：重要事實、關係、約定、事件…">'+esc(c.memory||"")+'</textarea></div>'+
-'<p class="group-note">每個角色有自己的一份記憶冊，存在你的瀏覽器；設定裡的完整備份會一起帶著記憶（不含 API Key），想單獨搬這個角色的記憶，用下面的匯出／匯入。回覆時（點 ✦ 或自動回覆），角色會讀取人設、記憶冊與最近 30 則對話，不會把全部舊紀錄都塞進去。</p>'+
-'<div class="status-box" id="memStatus" role="status"></div>'+
-'<button class="btn" id="memSave">儲存記憶冊</button>'+
-'<button class="btn ghost" id="memOrganize">整理記憶（從對話整理）</button>'+
-'<p class="mem-api-note" id="memApiNote">整理記憶會用：'+esc(memoryApiLabel())+'</p>'+
-'<div class="mem-io-row"><button class="btn ghost" id="memExport">匯出記憶</button>'+
-'<button class="btn ghost" id="memImport">匯入記憶</button></div>'+
-'<button class="btn danger" id="memClear">清空記憶冊</button>'+
 "</div></div>";
 var remarkInput=$("#charRemark");
 if(remarkInput){
@@ -3745,66 +4337,10 @@ if(remarkInput){
  remarkInput.addEventListener("keydown",function(e){
   if(e.key==="Enter"){saveRemark(true);blurActive()}});
 }
-function memStatus(cls,msg){
-var box=$("#memStatus");if(!box)return;
-box.className="status-box show "+cls;box.textContent=msg;
-}
-function persistMemory(notify){
-var ta=$("#memoryText");if(!ta)return;
-c.memory=ta.value;save();
-if(notify)toast("記憶冊已儲存");
-}
-var backBtn=$("#navBack");
-if(backBtn)backBtn.onclick=function(){persistMemory(false);goBack()};
-$("#memSave").onclick=function(){blurActive();persistMemory(true)};
-$("#memClear").onclick=function(){
-confirmSheet("清空記憶冊？","「"+c.name+"」的記憶冊內容會被清空，無法復原。聊天紀錄不會受影響。","清空",true,function(){
-c.memory="";save();var ta=$("#memoryText");if(ta)ta.value="";memStatus("info","記憶冊已清空。");toast("記憶冊已清空");
-});
-};
-$("#memExport").onclick=function(){
-blurActive();persistMemory(false);
-var body=(c.memory||"").trim();
-if(!body){memStatus("info","記憶冊目前是空的，先寫一點內容再匯出吧。");toast("記憶冊是空的");return}
-var dateStr=new Date().toLocaleString("zh-TW",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
-var text="小米機角色記憶冊\n角色："+c.name+"\n匯出日期："+dateStr+"\n---\n"+body+"\n";
-var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
-var a=document.createElement("a");a.href=URL.createObjectURL(blob);
-a.download=c.name.replace(/[\\/:*?"<>|]/g,"_")+"的記憶.txt";
-document.body.appendChild(a);a.click();a.remove();
-setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-toast("已匯出「"+c.name+"的記憶.txt」");
-};
-$("#memImport").onclick=function(){
-blurActive();persistMemory(false);
-pendingMemoryImport=function(fileName,rawText,fileSize){
-if(fileSize>200*1024){memStatus("err","檔案太大了（上限 200KB），沒有匯入，現有記憶維持原樣。");toast("檔案太大，沒有匯入");return}
-var parsed=parseMemoryImport(rawText,fileName);
-if(!parsed.ok){memStatus("err",parsed.error+"現有記憶維持原樣，沒有被覆寫。");toast("匯入失敗，記憶未變更");return}
-var body=parsed.body;
-sheet("<h3>匯入記憶</h3><p>檔案："+esc(fileName)+"，共 "+body.length+" 字。將匯入到「"+esc(c.name)+"」的記憶冊，不會影響其他角色。</p>"+
-'<div class="mem-preview">'+esc(body)+"</div>"+
-'<button class="btn" id="memMerge">合併到現有記憶</button>'+
-'<button class="btn ghost" id="memReplace">取代現有記憶</button>'+
-'<button class="btn ghost" id="memImportCancel">取消</button>');
-function applyImport(mode){
-var existing=(c.memory||"").trim();
-c.memory=mode==="merge"?(existing?existing+"\n"+body:body):body;
-save();closeSheet();
-var ta=$("#memoryText");if(ta)ta.value=c.memory;
-memStatus("ok",mode==="merge"?"已合併到「"+c.name+"」的記憶冊。":"已取代「"+c.name+"」的記憶冊。");
-toast("記憶匯入完成");
-}
-$("#memMerge").onclick=function(){applyImport("merge")};
-$("#memReplace").onclick=function(){applyImport("replace")};
-$("#memImportCancel").onclick=closeSheet;
-};
-$("#memoryPicker").click();
-};
 $("#charAutoToggle").onchange=function(){
 c.autoReply=this.checked;save();
 var cell=$("#autoDelayCell");if(cell)cell.style.display=this.checked?"flex":"none";
-if(!this.checked)cancelAutoReply(c.id,false);
+if(!this.checked){cancelAutoReply(c.id,false);maybeAutoOrganizeMemory(c)}
 toast(this.checked?"已開啟自動回覆（"+autoDelayLabel(safeAutoDelay(c.autoReplyDelay))+"）":"已關閉自動回覆，點 ✦ 才會回覆");
 };
 document.querySelectorAll("[data-auto-delay]").forEach(function(b){b.onclick=function(){
@@ -3829,71 +4365,199 @@ $("#charTimeToggle").onchange=function(){
 c.timeAware=this.checked;save();
 toast(this.checked?"已開啟時間觀念":"已關閉時間觀念，不再提供目前時間");
 };
-$("#csEditChar").onclick=function(){persistMemory(false);pushView("charEdit",c.id)};
+$("#csEditChar").onclick=function(){pushView("charEdit",c.id)};
 $("#csClearChat").onclick=function(){
 confirmSheet("清除對話？","這段聊天紀錄會從這台裝置的瀏覽器裡刪除，無法復原。記憶冊會保留。","清除",true,function(){
-cancelAutoReply(c.id,false);data.chats[c.id]=[];c.unread=0;save();toast("對話已清除");goBack();
+cancelAutoReply(c.id,false);data.chats[c.id]=[];c.unread=0;c.memoryPendingBubbles=0;c.memoryPendingRounds=0;c.memoryRoundOpen=false;c.memoryPendingDay="";c.memorySummarizedUpToId="";c.memoryAutoRetryAt=0;c.memoryAutoRetryDay="";save();toast("對話已清除");goBack();
 });
+};
+$("#csMemory").onclick=function(){pushView("memorySettings",c.id)};
+}
+function viewMemorySettings(charId){
+var c=data.characters.find(function(x){return x.id===charId})||activeChar();
+function depthDesc(n){return "AI 將讀取最近幾則訊息作為短期記憶；數值越高越連貫，token 消耗也越高"}
+navbar({back:true,backLabel:"聊天設定",title:"記憶"});
+$("#page").innerHTML='<div class="pad">'+
+ '<p class="group-label">上下文深度</p><div class="group">'+
+'<div class="cell"><span class="grow"><span style="display:block">上下文深度</span>'+
+'<span style="display:block;color:var(--sub);font-size:13px;margin-top:1px" id="memDepthDesc">'+depthDesc(contextDepthOf(c))+'</span></span>'+
+'<span class="mem-depth-row"><input class="mem-depth-input" id="memDepth" type="number" min="1" max="100" step="1" inputmode="numeric" autocomplete="off" aria-label="上下文深度（則）" aria-describedby="memDepthDesc" value="'+contextDepthOf(c)+'"><span>則</span></span></div></div>'+
+'<p class="group-label">自動總結</p><div class="group">'+
+'<div class="cell"><span class="grow">自動總結</span>'+
+'<label class="switch"><input type="checkbox" id="memAutoToggle" '+(c.memoryAutoSave===true?"checked":"")+' aria-label="自動總結"><i></i></label></div>'+
+'<div class="cell auto-delay-cell" id="memAutoOptions" style="display:'+(c.memoryAutoSave===true?"flex":"none")+'">'+
+'<div class="seg auto-delay-seg" role="radiogroup" aria-label="自動總結方式">'+
+[["bubbles","照條數"],["rounds","照輪"],["daily","照天"]].map(function(o){
+ return '<button type="button" data-summary-mode="'+o[0]+'" role="radio" aria-checked="'+(summaryModeOf(c)===o[0])+'" class="'+(summaryModeOf(c)===o[0]?"on":"")+'">'+o[1]+"</button>"}).join("")+
+"</div>"+
+'<div class="mem-summary-row" id="memSummaryCountRow"><span class="grow"><span style="display:block" id="memSummaryCountLabel">總結頻率</span>'+
+'<span style="display:block;color:var(--sub);font-size:13px;margin-top:1px" id="memSummaryCountDesc"></span></span>'+
+'<span class="mem-depth-row"><input class="mem-depth-input" id="memSummaryCount" type="number" step="1" inputmode="numeric" autocomplete="off" aria-label="總結頻率" aria-describedby="memSummaryCountDesc"><span id="memSummaryUnit"></span></span></div>'+
+'<p class="mem-summary-note" id="memSummaryDailyNote" style="display:none">跨日後第一次開啟或聊天時，若有未總結的對話，會自動總結一次</p>'+
+"</div></div>"+
+'<div class="status-box" id="memStatus" role="status"></div>'+
+'<button class="btn mem-organize-btn" id="memOrganize"'+((organizingMemory&&organizingMemoryCharId===c.id)?' disabled>整理中…':'>整理記憶（從對話整理）')+'</button>'+
+'<p class="mem-api-note" id="memApiNote">整理記憶會用：'+esc(memoryApiLabel())+'</p>'+
+'<div class="mem-io-row"><button class="btn ghost" id="memExport">匯出記憶</button>'+
+'<button class="btn ghost" id="memImport">匯入記憶</button></div>'+
+"</div></div>";
+function memStatus(cls,msg){
+var box=$("#memStatus");if(!box)return;
+box.className="status-box show "+cls;box.textContent=msg;
+}
+$("#memExport").onclick=function(){
+blurActive();
+var hand=memoryHandText(c),autoZone=memoryAutoText(c);
+if(!hand&&!autoZone){memStatus("info","記憶冊目前是空的，沒有可匯出的內容。");toast("記憶冊是空的");return}
+var dateStr=new Date().toLocaleString("zh-TW",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false});
+var text="小米機角色記憶冊\n角色："+c.name+"\n匯出日期："+dateStr+"\n---\n【永久記憶】\n"+hand+"\n\n【長期記憶】\n"+autoZone+"\n";
+var blob=new Blob([text],{type:"text/plain;charset=utf-8"});
+var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+a.download=c.name.replace(/[\\/:*?"<>|]/g,"_")+"的記憶.txt";
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+toast("已匯出「"+c.name+"的記憶.txt」");
+};
+$("#memImport").onclick=function(){
+blurActive();
+pendingMemoryImport=function(fileName,rawText,fileSize){
+if(fileSize>200*1024){memStatus("err","檔案太大了（上限 200KB），沒有匯入，現有記憶維持原樣。");toast("檔案太大，沒有匯入");return}
+var parsed=parseMemoryImport(rawText,fileName);
+if(!parsed.ok){memStatus("err",parsed.error+"現有記憶維持原樣，沒有被覆寫。");toast("匯入失敗，記憶未變更");return}
+var body=parsed.body;
+sheet("<h3>匯入記憶</h3><p>檔案："+esc(fileName)+"，共 "+body.length+" 字。將匯入到「"+esc(c.name)+"」的記憶冊，不會影響其他角色。"+(parsed.zoned?"永久記憶與長期記憶會分別匯入。":"這是舊版單一記憶檔案，會匯入永久記憶。")+"</p>"+
+'<div class="mem-preview">'+esc(body)+"</div>"+
+'<button class="btn" id="memMerge">合併到現有記憶</button>'+
+'<button class="btn ghost" id="memReplace">取代現有記憶</button>'+
+'<button class="btn ghost" id="memImportCancel">取消</button>');
+function applyImport(mode){
+function merged(existing,add){
+if(mode!=="merge")return add;
+return existing&&add?existing+"\n"+add:(existing||add);
+}
+c.memory=merged(memoryHandText(c),parsed.hand);
+if(parsed.zoned)c.memoryAuto=merged(memoryAutoText(c),parsed.auto);
+else if(mode!=="merge")c.memoryAuto="";
+save();closeSheet();
+memStatus("ok",mode==="merge"?"已合併到「"+c.name+"」的記憶冊。":"已取代「"+c.name+"」的記憶冊。");
+toast("記憶匯入完成");
+}
+$("#memMerge").onclick=function(){applyImport("merge")};
+$("#memReplace").onclick=function(){applyImport("replace")};
+$("#memImportCancel").onclick=closeSheet;
+};
+$("#memoryPicker").click();
+};
+var depthInput=$("#memDepth");
+if(depthInput){
+ var commitDepth=function(notify){
+  var raw=depthInput.value.trim();
+  var valid=/^\d+$/.test(raw)&&Number(raw)>=1&&Number(raw)<=100;
+  var next=valid?Number(raw):20;
+  var changed=next!==c.memoryRounds;
+  c.memoryRounds=next;depthInput.value=String(next);
+  var desc=$("#memDepthDesc");if(desc)desc.textContent=depthDesc(next);
+  if(changed)save();
+  if(!valid)toast("上下文深度要填 1～100 的整數，已回到默認 20 則");
+  else if(changed&&notify)toast("上下文深度：最近 "+next+" 則");
+ };
+ depthInput.addEventListener("change",function(){commitDepth(true)});
+ depthInput.addEventListener("blur",function(){commitDepth(true)});
+ depthInput.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){commitDepth(true);blurActive()}});
+}
+function paintSummaryOptions(){
+var mode=summaryModeOf(c);
+document.querySelectorAll("[data-summary-mode]").forEach(function(b){
+ var on=b.dataset.summaryMode===mode;
+ b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});
+var row=$("#memSummaryCountRow"),note=$("#memSummaryDailyNote"),input=$("#memSummaryCount");
+if(!row||!note||!input)return;
+if(mode==="daily"){row.style.display="none";note.style.display="block";return}
+row.style.display="flex";note.style.display="none";
+var isB=mode==="bubbles";
+$("#memSummaryCountLabel").textContent="總結頻率";
+$("#memSummaryCountDesc").textContent=isB?"可填 5～200 條，默認 40 條":"可填 2～100 輪，默認 20 輪；一來一回算一輪";
+$("#memSummaryUnit").textContent=isB?"條":"輪";
+input.min=isB?5:2;input.max=isB?200:100;
+input.value=isB?safeSummaryBubbles(c.memorySummaryBubbles):safeSummaryRounds(c.memorySummaryRounds);
+input.setAttribute("aria-label",isB?"總結頻率（條）":"總結頻率（輪）");
+}
+paintSummaryOptions();
+document.querySelectorAll("[data-summary-mode]").forEach(function(b){b.onclick=function(){
+if(summaryModeOf(c)===b.dataset.summaryMode)return;
+c.memorySummaryMode=b.dataset.summaryMode;save();paintSummaryOptions();
+toast("自動總結："+summaryModeLabel(c));
+maybeAutoOrganizeMemory(c);
+}});
+var summaryCountInput=$("#memSummaryCount");
+if(summaryCountInput){
+ var commitSummaryCount=function(notify){
+  var mode=summaryModeOf(c);if(mode==="daily")return;
+  var isB=mode==="bubbles",min=isB?5:2,max=isB?200:100,def=isB?40:20,unit=isB?"條":"輪";
+  var raw=summaryCountInput.value.trim();
+  var valid=/^\d+$/.test(raw)&&Number(raw)>=min&&Number(raw)<=max;
+  var next=valid?Number(raw):def;
+  var changed=isB?next!==safeSummaryBubbles(c.memorySummaryBubbles):next!==safeSummaryRounds(c.memorySummaryRounds);
+  if(isB)c.memorySummaryBubbles=next;else c.memorySummaryRounds=next;
+  summaryCountInput.value=String(next);
+  if(changed)save();
+  if(!valid)toast("總結頻率要填 "+min+"～"+max+" 的整數，已回到默認 "+def+" "+unit);
+  else if(changed&&notify)toast("自動總結："+summaryModeLabel(c));
+  if(changed)maybeAutoOrganizeMemory(c);
+ };
+ summaryCountInput.addEventListener("change",function(){commitSummaryCount(true)});
+ summaryCountInput.addEventListener("blur",function(){commitSummaryCount(true)});
+ summaryCountInput.addEventListener("keydown",function(e){
+  if(e.key==="Enter"){commitSummaryCount(true);blurActive()}});
+}
+$("#memAutoToggle").onchange=function(){
+c.memoryAutoSave=this.checked;save();
+var opts=$("#memAutoOptions");if(opts)opts.style.display=this.checked?"flex":"none";
+if(this.checked)paintSummaryOptions();
+toast(this.checked?"已開啟自動總結（"+summaryModeLabel(c)+"）":"已關閉自動總結");
+if(this.checked)maybeAutoOrganizeMemory(c);
 };
 $("#memOrganize").onclick=function(){
 blurActive();
-if(organizingMemory)return;
-persistMemory(false);
+if(organizingMemory){memStatus("info","正在整理記憶，請稍等…");return}
+var convo=chatBubbles(c);
+if(!convo.length){memStatus("info","還沒有可整理的對話，先跟 "+c.name+" 聊幾句再來整理吧。");return}
+var unsummarized=unsummarizedMessages(c);
+if(!unsummarized.length){
+ memStatus("info","沒有新的對話需要整理，之前的都已經總結過了。");
+ toast("沒有新的對話，不用整理");return;
+}
 /* Secondary toggle on + fully configured -> summaries use it; toggle off
    (even if filled in) or incomplete -> main, no secondary request at all.
    If neither is ready, slot is main and this is the original prompt. */
 var memSlot=memoryApiSlot();
 if(!apiReady(memSlot)){
-memStatus("err","還沒設定好 API，現在不能整理記憶。請先到「設定 > API 設定」填入 API 地址、密鑰與模型名稱，測試連線成功後再回來。你的手寫記憶不會被動到。");
+memStatus("err","還沒設定好 API，現在不能整理記憶。請先到「設定 > API 設定」填入 API 地址、密鑰與模型名稱，測試連線成功後再回來。現有記憶不會被動到。");
 toast("尚未設定 API，不能整理記憶");return;
 }
-var convo=(data.chats[c.id]||[]).filter(function(m){return m.role==="user"||m.role==="assistant"}).slice(-80);
-if(!convo.length){memStatus("info","還沒有可整理的對話，先跟 "+c.name+" 聊幾句再來整理吧。");return}
 var memApiName=memSlot==="secondary"?"副 API（"+modelFor("secondary")+"）":"主 API（"+modelFor("main")+"）";
-confirmSheet("整理記憶？","會用"+memApiName+"把最近對話裡的重要事實、關係、約定與事件，合併進現有記憶冊（手寫內容會保留、不會默默刪掉），整理結果會取代記憶冊文字，之後你還可以再編輯。這會消耗一次該 API 的額度。"+(memSlot==="secondary"?"副 API 連不上或出錯時，會跳出提示並改用主 API 整理。":""),"開始整理",false,async function(){
-organizingMemory=true;
-var btn=$("#memOrganize");
-if(btn){btn.disabled=true;btn.textContent="整理中…"}
+var runCount=Math.min(300,unsummarized.length);
+confirmSheet("整理記憶？","會用"+memApiName+"把尚未總結的 "+runCount+" 則對話裡的重要事實、關係、約定與事件，整理進長期記憶；已總結過的對話不會重複送。永久記憶不會被改、也不會送去改寫；整理結果只會取代長期記憶文字。這會消耗一次該 API 的額度。"+(unsummarized.length>runCount?"這次先整理前 "+runCount+" 則，剩下的下次再繼續。":"")+(memSlot==="secondary"?"副 API 連不上或出錯時，會跳出提示並改用主 API 整理。":""),"開始整理",false,async function(){
+if(organizingMemory)return;
+organizingMemory=true;organizingMemoryCharId=c.id;
+var snapshotAuto=c.memoryAuto||"";
+refreshMemoryOrganizeButton(c);
 memStatus("info","正在用"+memApiName+"整理記憶，請稍等…");
-var me=activeUser();
-var lines=convo.map(function(m){return (m.role==="user"?(me.name||"我"):c.name)+"："+m.content}).join("\n");
-var sys="你是記憶整理助手，負責維護一份角色的長期記憶冊。請把對話中的重要事實、關係、約定、事件與偏好，合併進既有記憶冊：保留既有手寫內容、不要刪除或改寫使用者手寫的重點，只做合併、去重與補充。不要逐字抄對話，不要記錄密碼、密鑰等敏感資訊。用簡潔條列書寫，總長度控制在 800 字以內。只輸出更新後的記憶冊全文，不要任何解釋或前後綴。";
-if(!c.allowEmoji)sys+="不要使用任何 emoji、表情符號或顏文字。";
-var userMsg="既有記憶冊：\n"+((c.memory||"").trim()||"（目前是空的）")+"\n\n最近對話：\n"+lines;
-var fellBack=false;
-async function attemptOrganize(slot){
-var out=await callChat([{role:"system",content:sys},{role:"user",content:userMsg}],function(){},null,slot);
-var text=cleanAiText(out||"",c).trim();
-if(!text)throw {format:"模型回傳了空內容，記憶冊維持原樣，沒有被覆寫。"};
-return text;
-}
 try{
-var cleaned;
-try{
-cleaned=await attemptOrganize(memSlot);
-}catch(firstErr){
-if(memSlot!=="secondary")throw firstErr;
-/* Secondary failed for any reason (network, key, model, quota, provider
-   error, empty reply): show a fading toast, then retry once on main. */
-fellBack=true;
-toast("副api連接失敗，正在使用主api");
+var result=await organizeMemoryCore(c,function(){
 memStatus("info","副 API 錯誤，改用主 API（"+modelFor("main")+"）整理記憶，請稍等…");
-cleaned=await attemptOrganize("main");
+});
+if(applyOrganizedMemory(c,result,snapshotAuto)){
+memStatus("ok","整理完成（使用"+result.usedName+(result.fellBack?"；副 API 錯誤，已改用主 API":"")+"），已把 "+result.summarizedCount+" 則對話合併進長期記憶；永久記憶沒有被改。"+(result.remainingCount>0?"還有 "+result.remainingCount+" 則尚未總結，再按一次「整理記憶」就會接著整理。":""));
+toast(result.fellBack?"副 API 錯誤，已改用主 API 整理完成":"記憶整理完成");
 }
-c.memory=cleaned;save();
-var ta=$("#memoryText");if(ta)ta.value=cleaned;
-var usedName=fellBack?"主 API（"+modelFor("main")+"）":memApiName;
-memStatus("ok","整理完成（使用"+usedName+(fellBack?"；副 API 錯誤，已改用主 API":"")+"），已合併進記憶冊。檢查一下內容，需要的話可以直接編輯再儲存。");
-toast(fellBack?"副 API 錯誤，已改用主 API 整理完成":"記憶整理完成");
 }catch(err){
-var errSlot=fellBack?"main":memSlot;
-var msg=(err&&err.format)?err.format:(err&&err.network)?friendlyError(err.network,0,"",errSlot):friendlyError(err,err&&err.status,err&&err.body,errSlot);
-memStatus("err","整理失敗，記憶冊維持原樣，沒有被覆寫。\n"+(fellBack?"副 API 錯誤，改用主 API 也失敗了。\n":"")+msg);
+memStatus("err","整理失敗，記憶冊維持原樣，沒有被覆寫。\n"+(err&&err.memoryFellBack?"副 API 錯誤，改用主 API 也失敗了。\n":"")+memoryOrganizeErrorText(err,err&&err.memoryFellBack,err&&err.memorySlot));
 }
-organizingMemory=false;
-var btn2=$("#memOrganize");
-if(btn2){btn2.disabled=false;btn2.textContent="整理記憶（從對話整理）"}
-var noteEl=$("#memApiNote");if(noteEl)noteEl.textContent="整理記憶會用："+memoryApiLabel();
+organizingMemory=false;organizingMemoryCharId=null;
+refreshMemoryOrganizeButton(c);
+processAutoMemoryCheckQueue();
 });
 };
 }
@@ -4137,6 +4801,7 @@ function viewApiSettings(){
    slotSettings.enabled=true;slotSettings.hasBeenEnabled=true;autoEnabled=true}
   if(save()&&keyOk)toast(autoEnabled?"副 API 設定已儲存，已自動開啟副 API":isSec?"副 API 設定已儲存，API Key 已存在這台裝置的瀏覽器":"設定已儲存，API Key 已存在這台裝置的瀏覽器");
   else if(!keyOk)toast("API Key 儲存失敗：瀏覽器儲存空間不足");
+  checkAllAutoMemory();
   if(autoEnabled){connStatus.secondary={state:"idle",text:""};renderView();renderHome();return}
   if((connStatus[slot]||{}).state==="idle"){var box=$("#connBox");if(box)box.textContent="目前狀態："+connLabel(slot)}
   renderHome()};
@@ -4161,26 +4826,42 @@ var pendingMemoryImport=null;
 function parseMemoryImport(rawText,fileName){
 var text=String(rawText==null?"":rawText);
 if(!text.trim())return {ok:false,error:"這個檔案是空的，沒有可匯入的記憶。"};
-var body="";
+var hand="",autoZone="",zoned=false;
 var looksJson=/\.json$/i.test(fileName||"")||text.trim().charAt(0)==="{";
 if(looksJson){
 try{
 var j=JSON.parse(text);
 var cand=j&&(j.memory||j.memoryBook||j.text||j.content);
+var candAuto=j&&j.memoryAuto;
+if(typeof candAuto==="string"&&candAuto.trim()){
+zoned=true;autoZone=candAuto.trim();
+hand=typeof cand==="string"?cand.trim():"";
+}else{
 if(typeof cand!=="string"||!cand.trim())return {ok:false,error:"這個 JSON 檔案裡找不到記憶內容（需要 memory 欄位）。"};
-body=cand.trim();
+hand=cand.trim();
+}
 }catch(e){return {ok:false,error:"這個檔案不是有效的 JSON，格式可能錯誤。"}}
 }else{
-body=text.replace(/^\uFEFF/,"");
+var body=text.replace(/^\uFEFF/,"");
 if(body.indexOf("小米機角色記憶冊")===0){
 var sep=body.indexOf("\n---\n");
 if(sep>-1)body=body.slice(sep+5);
 }
 body=body.trim();
 if(!body)return {ok:false,error:"檔案裡沒有記憶正文。"};
+var handMark=-1,handMarkLen=0,autoMark=-1,autoMarkLen=0;
+["【永久記憶】","【手寫區】"].forEach(function(mk){var idx=body.indexOf(mk);if(idx>-1&&(handMark===-1||idx<handMark)){handMark=idx;handMarkLen=mk.length}});
+["【長期記憶】","【自動整理區】"].forEach(function(mk){var idx=body.indexOf(mk);if(idx>-1&&(autoMark===-1||idx<autoMark)){autoMark=idx;autoMarkLen=mk.length}});
+if(handMark>-1&&autoMark>handMark){
+zoned=true;
+hand=body.slice(handMark+handMarkLen,autoMark).trim();
+autoZone=body.slice(autoMark+autoMarkLen).trim();
+if(!hand&&!autoZone)return {ok:false,error:"檔案裡沒有記憶正文。"};
+}else hand=body;
 }
-if(body.length>20000)return {ok:false,error:"記憶內容太長了（上限 20000 字），請先精簡再匯入。"};
-return {ok:true,body:body};
+var preview=zoned?("【永久記憶】\n"+hand+"\n\n【長期記憶】\n"+autoZone):hand;
+if(preview.length>20000)return {ok:false,error:"記憶內容太長了（上限 20000 字），請先精簡再匯入。"};
+return {ok:true,body:preview,hand:hand,auto:autoZone,zoned:zoned};
 }
 $("#memoryPicker").addEventListener("change",function(){
 var f=this.files[0];this.value="";
@@ -4212,17 +4893,29 @@ $("#importPicker").addEventListener("change",function(){
   try{
    var j=JSON.parse(t);var raw=j.data||j;
    if(!raw||typeof raw!=="object"||(!raw.characters&&!raw.settings))throw new Error("bad");
-   confirmSheet("匯入備份？","目前這台裝置上的聊天、角色、記憶冊與設定會被備份內容取代（完整備份包含每個角色的記憶）。舊版備份若沒有記憶或副 API 欄位，會保留你現在的記憶與副 API 設定。主／副 API Key 都不在備份裡，不受影響。","匯入",false,function(){
+   confirmSheet("匯入備份？","目前這台裝置上的聊天、角色、記憶冊與設定會被備份內容取代（完整備份包含每個角色的記憶）。舊版備份若沒有記憶、記憶設定或副 API 欄位，會保留你現在的記憶、記憶設定與副 API 設定。主／副 API Key 都不在備份裡，不受影響。","匯入",false,function(){
 if(Array.isArray(raw.characters))raw.characters.forEach(function(rc){
 var cur=data.characters.find(function(x){return x.id===rc.id});
 if(!cur)return;
 if(rc.memory===undefined&&cur.memory)rc.memory=cur.memory;
+if(rc.memoryAuto===undefined&&cur.memoryAuto)rc.memoryAuto=cur.memoryAuto;
 if(rc.allowEmoji===undefined&&cur.allowEmoji!==undefined)rc.allowEmoji=cur.allowEmoji;
 if(rc.timeAware===undefined&&cur.timeAware!==undefined)rc.timeAware=cur.timeAware;
 if(rc.autoReply===undefined&&cur.autoReply!==undefined)rc.autoReply=cur.autoReply;
 if(rc.autoReplyDelay===undefined&&cur.autoReplyDelay!==undefined)rc.autoReplyDelay=cur.autoReplyDelay;
 if(rc.splitSend===undefined&&cur.splitSend!==undefined)rc.splitSend=cur.splitSend;
 if(rc.noteReply===undefined&&cur.noteReply!==undefined)rc.noteReply=cur.noteReply;
+if(rc.memoryRounds===undefined&&cur.memoryRounds!==undefined)rc.memoryRounds=cur.memoryRounds;
+if(rc.memoryAutoSave===undefined&&cur.memoryAutoSave!==undefined)rc.memoryAutoSave=cur.memoryAutoSave;
+if(rc.memoryPendingBubbles===undefined&&cur.memoryPendingBubbles!==undefined)rc.memoryPendingBubbles=cur.memoryPendingBubbles;
+if(rc.memoryAutoRetryAt===undefined&&cur.memoryAutoRetryAt!==undefined)rc.memoryAutoRetryAt=cur.memoryAutoRetryAt;
+if(rc.memorySummaryMode===undefined&&cur.memorySummaryMode!==undefined)rc.memorySummaryMode=cur.memorySummaryMode;
+if(rc.memorySummaryBubbles===undefined&&cur.memorySummaryBubbles!==undefined)rc.memorySummaryBubbles=cur.memorySummaryBubbles;
+if(rc.memorySummaryRounds===undefined&&cur.memorySummaryRounds!==undefined)rc.memorySummaryRounds=cur.memorySummaryRounds;
+if(rc.memoryPendingRounds===undefined&&cur.memoryPendingRounds!==undefined)rc.memoryPendingRounds=cur.memoryPendingRounds;
+if(rc.memoryRoundOpen===undefined&&cur.memoryRoundOpen!==undefined)rc.memoryRoundOpen=cur.memoryRoundOpen;
+if(rc.memoryPendingDay===undefined&&cur.memoryPendingDay!==undefined)rc.memoryPendingDay=cur.memoryPendingDay;
+if(rc.memoryAutoRetryDay===undefined&&cur.memoryAutoRetryDay!==undefined)rc.memoryAutoRetryDay=cur.memoryAutoRetryDay;
 if(rc.nickname===undefined&&cur.nickname)rc.nickname=cur.nickname;
 if(rc.remark===undefined&&cur.remark)rc.remark=cur.remark;
 });
@@ -4253,7 +4946,7 @@ if(rc.remark===undefined&&cur.remark)rc.remark=cur.remark;
      raw.settings=raw.settings||{};
      raw.settings.appearance=data.settings.appearance;}
    cancelAllAutoReplies();clearStickyTimers();clearMomentTimers();if(abortCtrl)abortCtrl.abort();if(activePlayback)activePlayback.flush();
-    data=migrate(raw);momentFeedStatus={trending:"idle",latest:"idle"};save();applyAppearance();applyWallpaper();renderHome();renderView();scheduleStickyTimers();scheduleMomentTimers();toast("備份已匯入")});
+    data=migrate(raw);momentFeedStatus={trending:"idle",latest:"idle"};save();applyAppearance();applyWallpaper();renderHome();renderView();scheduleStickyTimers();scheduleMomentTimers();checkAllAutoMemory();toast("備份已匯入")});
   }catch(e){toast("這個檔案不是有效的小米機備份")}
  });
 });
@@ -4292,14 +4985,14 @@ var pendingAvatarTarget=null;
 function prevLabel(fallback){
 var prev=navStack[navStack.length-2];
 if(!prev)return "主畫面";
-return {messages:"訊息",contacts:"聯絡人",settings:"設定",apiSettings:"API 設定",userSettings:"用戶設定",notes:"備忘錄",chat:"訊息",chatSettings:"聊天設定",msgManage:"訊息管理",noteRoster:"編輯便利貼回覆名單",stickers:"貼圖",savedMoments:"我的收藏",meEdit:"我",photos:"相簿"}[prev.id]||fallback||"返回";
+return {messages:"訊息",contacts:"聯絡人",settings:"設定",apiSettings:"API 設定",userSettings:"用戶設定",notes:"備忘錄",chat:"訊息",chatSettings:"聊天設定",memorySettings:"記憶",msgManage:"訊息管理",noteRoster:"編輯便利貼回覆名單",stickers:"貼圖",savedMoments:"我的收藏",meEdit:"我",photos:"相簿"}[prev.id]||fallback||"返回";
 }
 function viewCharEdit(id){viewPersonaEdit("char",id)}
 function viewUserEdit(id){viewPersonaEdit("user",id)}
 function viewPersonaEdit(kind,id){
 var isUser=kind==="user",isNew=!id;
 var list=isUser?data.userPersonas:data.characters;
-var person=isNew?{name:"",color:CHAR_COLORS[list.length%CHAR_COLORS.length],avatar:"",persona:"",bio:"",nickname:"",username:"user1234",remark:"",allowEmoji:false,timeAware:true,memory:"",autoReply:false,autoReplyDelay:5,splitSend:true,unread:0,noteReply:true}:list.find(function(x){return x.id===id});
+var person=isNew?{name:"",color:CHAR_COLORS[list.length%CHAR_COLORS.length],avatar:"",persona:"",bio:"",nickname:"",username:"user1234",remark:"",allowEmoji:false,timeAware:true,memory:"",memoryAuto:"",memoryRounds:20,memoryAutoSave:false,memorySummaryMode:"bubbles",memorySummaryBubbles:40,memorySummaryRounds:20,memoryPendingBubbles:0,memoryPendingRounds:0,memoryRoundOpen:false,memoryPendingDay:"",memorySummarizedUpToId:"",memoryAutoRetryAt:0,memoryAutoRetryDay:"",autoReply:false,autoReplyDelay:5,splitSend:true,unread:0,noteReply:true}:list.find(function(x){return x.id===id});
 if(!person){goBack();return}
 var draft=JSON.parse(JSON.stringify(person));draft.persona=draft.persona||"";draft.nickname=draft.nickname||"";draft.remark=draft.remark||"";
 function collect(){
@@ -4955,7 +5648,7 @@ function viewCalendar(){
 }
 
 /* ===== Init ===== */
-applyAppearance();applyWallpaper();renderHome();tickClock();save();scheduleStickyTimers();scheduleMomentTimers();
+applyAppearance();applyWallpaper();renderHome();tickClock();save();scheduleStickyTimers();scheduleMomentTimers();checkAllAutoMemory();
 </script>
 </body>
 </html>
