@@ -14,13 +14,17 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--chrome:#DDD5C6;--top-pad:env(safe-area-inset-top,0px);--bottom-pad:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));--font-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--font-serif:"Songti TC","Noto Serif TC","Source Han Serif TC","PMingLiU",Georgia,"Times New Roman",serif;--font-time:Georgia,"Songti TC","Noto Serif TC","Source Han Serif TC","Times New Roman",serif;--font-hand:"Snell Roundhand","Apple Chancery","Segoe Script","Bradley Hand","DFKai-SB","KaiTi",cursive}
-html,body{height:100%;height:100dvh}
+html,body{height:100%;height:100svh;height:100dvh}
 html{background:var(--chrome);transition:background-color .35s}
 body{margin:0;font-family:var(--font-sans);letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;background:var(--chrome);transition:background-color .35s;color:#40382E;overflow:hidden;overscroll-behavior:none}
+/* Locked: the lock photo also paints html/body (set in syncChrome)
+   as a fixed cover background, so Safari's translucent status and
+   toolbar areas show the photo under the glass, not a cream band. */
+html.lock-bg,body.lock-bg{background-size:cover;background-position:center;background-repeat:no-repeat;background-attachment:fixed}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer;border:0;background:none;color:inherit}
 button,[role=button],select,input:not([type=checkbox]){min-height:36px}
-.stage{min-height:100dvh;display:grid;place-items:center;padding:18px 12px calc(18px + var(--bottom-pad));background:#FDF8EE;transition:background-color .35s}
+.stage{min-height:100svh;min-height:100dvh;display:grid;place-items:center;padding:18px 12px calc(18px + var(--bottom-pad));background:#FDF8EE;transition:background-color .35s}
 .phone-wrap{position:relative}
 .side-btn{position:absolute;right:-3px;top:190px;width:3px;height:92px;border-radius:3px;background:#C9BBA3;cursor:pointer;z-index:5;transition:background-color .35s}
 .side-btn.v1{left:-3px;right:auto;top:170px;height:56px}.side-btn.v2{left:-3px;right:auto;top:236px;height:56px}
@@ -929,10 +933,10 @@ vars, so day stays rice-white and night deep blue-black. */
 @media(max-height:700px){.pc-cover{height:112px}.profile-card .avatar{width:96px;height:96px;margin-top:-48px}.pc-body{padding-bottom:22px}.pc-name{font-size:24px}.plain-clock{padding-top:16px}.hpage{gap:14px}.lock .l-time{font-size:clamp(76px,22vw,96px)}}
 @media(max-width:540px){
 .stage{padding:0;background:var(--chrome)}
-.phone{width:100vw;height:100dvh;min-height:0;border-radius:0;padding:0;box-shadow:none}
+.phone{width:100vw;height:100svh;height:100dvh;min-height:0;border-radius:0;padding:0;box-shadow:none}
 .screen{border-radius:0}.appview{border-radius:0}
 .side-btn{display:none}
-.lock{height:100dvh;background-size:cover;background-position:center}
+.lock{height:100svh;height:100dvh;background-size:cover;background-position:center}
 }
 @media(min-width:541px) and (max-height:620px){
 .stage{padding:12px}
@@ -1804,6 +1808,17 @@ function syncChrome(){
  document.documentElement.style.setProperty("--chrome",color);
  var meta=document.querySelector('meta[name="theme-color"]');
  if(meta)meta.setAttribute("content",color);
+ /* Locked: also paint the lock photo itself as the html/body fixed
+    background (cover, centred), so Safari's translucent status and
+    toolbar areas show the photo continuing under the glass instead
+    of a solid cream band. theme-color above stays the photo's edge
+    colour as the fallback tint. Cleared on unlock so the home/app
+    chrome colours take over again. */
+ var img=locked?getComputedStyle(lock).backgroundImage:"";
+ [document.documentElement,document.body].forEach(function(el){
+  el.classList.toggle("lock-bg",!!img);
+  el.style.backgroundImage=img||"";
+ });
 }
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){
  applyAppearance();applyMsgAppearance();
