@@ -1016,7 +1016,38 @@ body.night:has(.screen.in-app):not(:has(.lock.show)) .side-btn{background:#2A303
 .screen[data-theme=dark]:not(.in-app) .sheet .status-box.err{background:rgba(192,91,77,.13);color:#A54436}
 .screen[data-theme=dark]:not(.in-app) .sheet .status-box.info{background:rgba(201,162,105,.18);color:#8A5F36}
 .screen[data-theme=dark]:not(.in-app) .sheet .field input::placeholder,.screen[data-theme=dark]:not(.in-app) .sheet .field textarea::placeholder{color:revert}
+/* Home-screen (standalone) height fix: iOS reports 100dvh/100svh in a
+   home-screen web app as if Safari's toolbar were still on screen, so
+   the phone stopped short and left a toolbar-sized blank band under
+   the Dock. In standalone the whole chain is sized with 100vh /
+   -webkit-fill-available (the real screen height) so the lock screen
+   and home screen fill the display, and the only bottom padding left
+   is the home-indicator safe area. The Safari-tab layout above is
+   untouched. The html.standalone copy covers iOS versions where the
+   display-mode query does not match a home-screen app; the class is
+   set in <head> from navigator.standalone. */
+@media(display-mode:standalone) and (max-width:540px){
+:root{--bottom-pad:env(safe-area-inset-bottom,0px)}
+html,body{height:100vh;height:-webkit-fill-available}
+.stage{min-height:100vh;min-height:-webkit-fill-available;height:100vh;height:-webkit-fill-available;padding:0}
+.phone-wrap{height:100vh;height:-webkit-fill-available}
+.phone{width:100vw;height:100vh;min-height:0;border-radius:0;padding:0;box-shadow:none}
+.screen{height:100%;border-radius:0}
+.lock{height:100%;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+.home{padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:540px){
+html.standalone{--bottom-pad:env(safe-area-inset-bottom,0px)}
+html.standalone,html.standalone body{height:100vh;height:-webkit-fill-available}
+html.standalone .stage{min-height:100vh;min-height:-webkit-fill-available;height:100vh;height:-webkit-fill-available;padding:0}
+html.standalone .phone-wrap{height:100vh;height:-webkit-fill-available}
+html.standalone .phone{width:100vw;height:100vh;min-height:0;border-radius:0;padding:0;box-shadow:none}
+html.standalone .screen{height:100%;border-radius:0}
+html.standalone .lock{height:100%;padding-bottom:max(20px,env(safe-area-inset-bottom,0px))}
+html.standalone .home{padding-bottom:max(14px,env(safe-area-inset-bottom,0px))}
+}
 </style>
+<script>try{if(window.navigator.standalone||window.matchMedia("(display-mode: standalone)").matches)document.documentElement.classList.add("standalone")}catch(e){}</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
